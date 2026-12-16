@@ -1,0 +1,3500 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Мастило • Довідник СТО</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f1f4f5;
+      color: #142c35;
+      font:
+        15px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      --ink: #102c37;
+      --accent: #ffbe43;
+      --muted: #536a74;
+      --line: #dbe3e6;
+      --teal: #006c68;
+    }
+    button,
+    input,
+    select {
+      color: inherit;
+      font: inherit;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button {
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: none;
+      padding: 0;
+      font-weight: 600;
+    }
+    button:hover,
+    summary:hover {
+      color: #00736f;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #069fa6;
+      outline-offset: 3px;
+    }
+    svg {
+      vertical-align: middle;
+      flex: none;
+    }
+    header {
+      background: var(--ink);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    main,
+    nav,
+    .hero {
+      width: min(1160px, 92%);
+      margin: auto;
+      position: relative;
+    }
+    nav,
+    .flex,
+    .tools,
+    .line,
+    .search,
+    .row,
+    .chipset {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    nav,
+    .line,
+    .tools {
+      justify-content: space-between;
+    }
+    nav {
+      height: 72px;
+      border-bottom: 1px solid #ffffff24;
+    }
+    nav button {
+      color: #d9e5e8;
+      font-size: 14px;
+    }
+    nav button:hover {
+      color: white;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span {
+      font-size: 13px;
+      color: #bacbd0;
+      letter-spacing: 0;
+      font-weight: 500;
+      border-left: 1px solid #ffffff44;
+      margin-left: 8px;
+      padding-left: 16px;
+    }
+    .wave {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      width: 52%;
+      opacity: 0.32;
+    }
+    .hero {
+      padding: 28px 0 36px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: -1.25px;
+      line-height: 1.2;
+      margin-bottom: 21px;
+    }
+    h2 {
+      font-size: 28px;
+      letter-spacing: -0.85px;
+      line-height: 1.25;
+    }
+    h3 {
+      font-size: 21px;
+      letter-spacing: -0.45px;
+    }
+    .search {
+      gap: 10px;
+    }
+    .searchbox {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: white;
+      border-radius: 9px;
+      padding: 0 18px;
+      flex: 1;
+      color: var(--muted);
+      min-width: 0;
+      height: 54px;
+    }
+    .searchbox input {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      min-width: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .searchbox:focus-within {
+      box-shadow: 0 0 0 3px #4cb8b5;
+    }
+    kbd {
+      border: 1px solid var(--line);
+      font: 14px monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .btn {
+      padding: 0 16px;
+      border-radius: 8px;
+      background: white;
+      border: 1px solid #cad6da;
+      min-height: 42px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: #eff8f7;
+    }
+    .primary {
+      border: 0;
+      background: var(--accent);
+      color: #152a31;
+      height: 54px;
+      padding: 0 22px;
+      font-size: 15px;
+    }
+    .primary:hover {
+      background: #ffd178;
+      color: #102c37;
+    }
+    .card,
+    article,
+    dialog {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 2px 4px #102c3705;
+    }
+    .card {
+      margin: 24px 0 28px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+      min-height: 174px;
+      padding: 25px 30px;
+    }
+    .info {
+      flex: 1;
+      min-width: 0;
+    }
+    .info p {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+    .tag {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--teal);
+      background: #e2f5ee;
+      border-radius: 5px;
+      padding: 4px 9px;
+      margin-bottom: 12px;
+    }
+    .tag.warn {
+      background: #fff3da;
+      color: #7a4d06;
+    }
+    .art {
+      width: 34%;
+      margin: 0 3%;
+      background: radial-gradient(#c5d6d9 0.9px, transparent 1px) 0 0/11px 11px;
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 6%,
+        #000 94%,
+        transparent
+      );
+    }
+    .art svg {
+      width: 100%;
+    }
+    .sources,
+    .row > div {
+      overflow-wrap: anywhere;
+    }
+    #matrix {
+      max-height: 48dvh;
+      overflow: auto;
+      margin-top: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+    .audit {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      font-size: 12px;
+      text-align: center;
+      color: #74888e;
+    }
+    .audit th,
+    .audit td {
+      padding: 9px 5px;
+      border-bottom: 1px solid #dce5e8;
+    }
+    .audit th {
+      background: #e9f0f3;
+      color: #234b55;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .audit td:first-child,
+    .audit th:first-child {
+      text-align: left;
+      min-width: 138px;
+      position: sticky;
+      left: 0;
+      padding-left: 10px;
+    }
+    .audit th:first-child {
+      z-index: 3;
+    }
+    .audit td:first-child {
+      background: white;
+      z-index: 1;
+      max-width: 230px;
+    }
+    .audit td.has {
+      color: #006f61;
+      font-size: 16px;
+      font-weight: 700;
+      background: #edf9f6;
+    }
+    .audit small {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+    .auditpick {
+      font-weight: 650;
+      font-size: 13px;
+      color: #122e39;
+      text-align: left;
+      padding: 2px 0;
+    }
+    .auditpick:hover {
+      text-decoration: underline;
+    }
+    .filters select {
+      min-width: 0;
+      max-width: 100%;
+      padding-inline: 5px;
+    }
+    @media (min-width: 701px) and (max-width: 860px) {
+      .filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+    }
+    .actions {
+      display: grid;
+      gap: 10px;
+    }
+    .dark {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+    .dark:hover {
+      background: #235462;
+      color: white;
+    }
+    .tools {
+      margin: 0 0 16px;
+      flex-wrap: wrap;
+    }
+    .tools h3 span {
+      color: var(--muted);
+      font-weight: 450;
+      font-size: 16px;
+      margin-left: 5px;
+    }
+    .chipset {
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .chipset button {
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 14px;
+      border-radius: 7px;
+    }
+    .chipset .active {
+      color: white;
+      background: var(--teal);
+    }
+    article {
+      overflow: hidden;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1.06fr 1.34fr 0.83fr 1.16fr 20px;
+      gap: 20px;
+      padding: 18px 24px;
+      overflow-wrap: anywhere;
+    }
+    .thead {
+      background: #e6edef;
+      color: #455e68;
+      font-size: 13px;
+      padding-block: 12px;
+      font-weight: 600;
+    }
+    summary {
+      list-style: none;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    details {
+      border-top: 1px solid var(--line);
+    }
+    details[open] summary,
+    summary:hover {
+      background: #f8fbfb;
+    }
+    .row b {
+      font-weight: 650;
+    }
+    .row .flex {
+      gap: 12px;
+    }
+    .ico {
+      display: inline-grid;
+      place-items: center;
+      background: var(--bg, #eef3f4);
+      color: var(--fg, #536974);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      flex: none;
+    }
+    .row small,
+    small {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+    .more {
+      padding: 0 28px 18px 76px;
+      color: #395361;
+      background: #f8fbfb;
+      font-size: 14px;
+    }
+    .more p + p {
+      margin-top: 7px;
+    }
+    .arrow {
+      color: var(--muted);
+    }
+    [open] .arrow {
+      transform: rotate(180deg);
+    }
+    .note {
+      margin: 12px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .notice {
+      background: #fff6df;
+      border-left: 3px solid #e6a12d;
+      padding: 12px 16px;
+      margin: 14px 0;
+      color: #68450b;
+      font-size: 14px;
+    }
+    .foot {
+      padding: 16px 0 36px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .foot button {
+      color: var(--teal);
+    }
+    dialog {
+      padding: 26px;
+      width: min(840px, 95%);
+      max-height: 92dvh;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #0a242dcc;
+    }
+    .close {
+      width: 38px;
+      height: 38px;
+      background: #eef3f4;
+      border-radius: 50%;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    label {
+      font-weight: 600;
+      font-size: 13px;
+      display: block;
+    }
+    select,
+    .field {
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid #c0cdd2;
+      background: #fff;
+      border-radius: 7px;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: 400;
+    }
+    dialog input.field {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+    .results {
+      max-height: 42dvh;
+      overflow: auto;
+    }
+    .result {
+      display: flex;
+      text-align: left;
+      width: 100%;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding: 14px 6px;
+      overflow-wrap: anywhere;
+    }
+    .result:hover {
+      background: #f2f9f8;
+    }
+    .result small {
+      font-weight: 450;
+    }
+    .sources {
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .sources p {
+      margin: 13px 0;
+    }
+    .sources h3 {
+      margin-top: 20px;
+      font-size: 17px;
+    }
+    .sources code {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .records .row {
+      grid-template-columns: 1.05fr 1.5fr 1.5fr 0.35fr;
+    }
+    .records .row + .row {
+      border-top: 1px solid var(--line);
+    }
+    .records .row {
+      align-items: start;
+      font-size: 14px;
+    }
+    .records .thead {
+      font-size: 13px;
+    }
+    .records .row:nth-child(odd):not(.thead) {
+      background: #f9fbfc;
+    }
+    .records h3 {
+      padding: 15px 24px;
+      font-size: 17px;
+      color: #08635e;
+      background: #edf6f5;
+    }
+    .print {
+      display: none;
+    }
+    .hide {
+      display: none !important;
+    }
+    .field.filter {
+      max-width: 315px;
+      margin: 0;
+    }
+    .ref {
+      margin-top: 18px;
+    }
+    .ref summary {
+      padding: 15px;
+      font-weight: 600;
+    }
+    .ref .sources {
+      padding: 0 18px 15px;
+    }
+    .ref {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    @media (max-width: 850px) {
+      .art {
+        display: none;
+      }
+      .row {
+        gap: 10px;
+        padding: 15px;
+      }
+      .row .ico {
+        display: none;
+      }
+      .more {
+        padding-left: 16px;
+      }
+      .filters {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 20px;
+        gap: 15px;
+      }
+    }
+    @media (max-width: 650px) {
+      nav {
+        height: 62px;
+      }
+      .logo span,
+      kbd,
+      .thead,
+      .records .thead {
+        display: none;
+      }
+      .hero {
+        padding: 23px 0;
+      }
+      .search,
+      .card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .searchbox {
+        flex: auto;
+        height: 48px;
+        padding: 0 12px;
+      }
+      .primary {
+        height: 46px;
+      }
+      #related {
+        grid-column: 1/-1;
+      }
+      .actions {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn {
+        padding: 0 10px;
+      }
+      .card {
+        margin: 16px 0 22px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      .row,
+      .records .row {
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .row > div:first-child,
+      .records .row > div:nth-child(2) {
+        grid-column: 1/-1;
+      }
+      .row .ico {
+        display: grid;
+        width: 32px;
+        height: 32px;
+      }
+      .row > div:nth-child(4) {
+        grid-column: 1/-1;
+      }
+      .arrow {
+        position: absolute;
+        right: 15px;
+        top: 20px;
+      }
+      .row > div:before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .row > div.flex:before {
+        display: none;
+      }
+      .more {
+        font-size: 13px;
+      }
+      .chipset {
+        gap: 0;
+      }
+      .chipset button {
+        padding: 7px 8px;
+        font-size: 13px;
+      }
+      .tools {
+        gap: 9px;
+      }
+      .filters {
+        gap: 6px;
+      }
+      dialog {
+        padding: 15px;
+      }
+      select {
+        font-size: 14px;
+        padding: 9px 4px;
+      }
+      .field.filter {
+        max-width: none;
+      }
+      .records .row > div:first-child {
+        font-weight: bold;
+      }
+      .records .row > div:nth-child(3) {
+        grid-column: 1/-1;
+      }
+      .records .row > div:last-child {
+        font-size: 12px;
+      }
+      .info p {
+        font-size: 14px;
+      }
+    }
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    @media print {
+      body {
+        background: white;
+        color: #101820;
+        font: 10pt/1.32 Arial;
+      }
+      header,
+      .actions,
+      .art,
+      .tools,
+      .foot,
+      dialog,
+      .arrow,
+      .ico,
+      .ref,
+      .filter {
+        display: none !important;
+      }
+      main {
+        width: 100%;
+      }
+      .card,
+      article {
+        border: 0;
+        box-shadow: none;
+        display: block;
+        overflow: visible;
+      }
+      .card {
+        padding: 0;
+        min-height: 0;
+        margin: 0 0 10px;
+      }
+      .print {
+        display: block;
+      }
+      .row,
+      .records .row {
+        display: grid;
+        grid-template-columns: 1.1fr 1.4fr 0.85fr 1.2fr;
+        padding: 4px 0;
+        gap: 9px;
+        font-size: 9pt;
+      }
+      .records .row {
+        grid-template-columns: 1fr 1.5fr 1.5fr 0.35fr;
+      }
+      .more,
+      small,
+      .row small,
+      .note,
+      .notice,
+      .sources,
+      .sources code {
+        font-size: 8pt;
+      }
+      .more {
+        padding: 0 0 3px;
+      }
+      .note,
+      .notice {
+        margin: 5px 0;
+      }
+      .info p,
+      .more p + p {
+        margin-top: 3px;
+      }
+      .notice {
+        padding: 5px;
+      }
+      .row,
+      details,
+      .sources p {
+        break-inside: avoid;
+      }
+      .tag {
+        padding: 0;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 17pt;
+      }
+      .sources p {
+        margin: 4px 0;
+      }
+      .sources h3,
+      .records h3 {
+        font-size: 11pt;
+        margin: 6px 0;
+        padding: 0;
+        break-after: avoid;
+      }
+    }
+    .oem { margin-top: 22px; }
+    .oem h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 0 0 4px; color: #08635e; }
+    .oem h3 span { color: var(--muted); font-weight: 500; }
+    .oem article { margin-top: 10px; }
+    .oem .row { grid-template-columns: 1.1fr 1.5fr 1.2fr 1fr; align-items: start; font-size: 14px; }
+    .oem .row + .row { border-top: 1px solid var(--line); }
+    .oem .row small, .srcl small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    #main a, #content a { color: #00635f; text-decoration: underline; text-underline-offset: 2px; }
+    .units { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .units button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 18px; padding: 7px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
+    .units .active { background: #08635e; border-color: #08635e; color: #fff; }
+    .oem .row[hidden] { display: none; }
+    @media print { .units { display: none; } }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .scroll { overflow-x: auto; margin: 8px 0 14px; }
+    .rep { font-size: 13px; color: var(--ink); }
+    .rep td, .rep th { text-align: right; white-space: nowrap; padding: 8px; }
+    .rep td:first-child { white-space: normal; max-width: 320px; }
+    .rep small { color: var(--muted); }
+    #content h3 { font-size: 17px; margin: 22px 0 6px; }
+    @media (max-width: 850px) { .oem .row { display: block; } .oem .thead { display: none; } .oem .row > div + div { margin-top: 6px; } }
+    @media print { .oem .row { display: grid; grid-template-columns: 1.1fr 1.5fr 1.2fr 1fr; font-size: 8.5pt; padding: 3px 0; } .oem h3 { font-size: 11pt; } #main a { color: inherit; text-decoration: none; } }
+  </style>
+  <header>
+    <svg
+      class="wave"
+      viewBox="0 0 600 280"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    ></svg>
+    <nav>
+      <div class="logo">
+        <svg width="30" height="35" viewBox="0 0 30 35" aria-hidden="true">
+          <path
+            fill="#ffbe43"
+            d="M15 0C11 8 1 14 1 22a14 13 0 0 0 28 0C29 14 19 8 15 0"
+          />
+          <path
+            d="M7 23q1 6 8 6"
+            fill="none"
+            stroke="#102c37"
+            stroke-linecap="round"
+            stroke-width="3"
+          /></svg
+        >Мастило<span>Довідник СТО</span>
+      </div>
+      <button id="about">Про базу</button>
+    </nav>
+    <div class="hero">
+      <h1>Технічні рідини</h1>
+      <div class="search">
+        <div class="searchbox">
+          <input
+            id="quick"
+            aria-label="Пошук автомобіля"
+            placeholder="Марка, модель, рік, вузол або VIN"
+            autocomplete="off"
+            spellcheck="false"
+          /><kbd>/</kbd>
+        </div>
+        <button id="choose" class="btn primary">Підбір за параметрами</button>
+      </div>
+    </div>
+  </header>
+  <main id="main"></main>
+  <dialog id="modal" aria-labelledby="title">
+    <div class="line">
+      <h2 id="title"></h2>
+      <button class="close" aria-label="Закрити"></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script type="application/json" id="catalog">
+    @@CATALOG@@
+  </script>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      esc = (v) =>
+        String(v ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const paths = {
+      search: "M17 17l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0",
+      params: "M3 7h6m4 0h8M3 17h10m4 0h4M9 4v6m8 4v6",
+      book: "M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+      print: "M6 8V3h12v5M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11h1",
+      close: "M5 5l14 14M5 19L19 5",
+      down: "M6 9l6 6 6-6",
+      right: "M9 5l7 7-7 7",
+      check: "M4 12l5 5L20 6",
+      oil: "M3 9h12l2 2 5-3-4 8H7L3 12zM3 9H1v4l5 2M10 9V5M7 5h6M21 17q-3 4 0 4t0-4",
+      gear: "M12 3l2 2 3-1 3 3-1 3 3 2-3 2 1 3-3 3-3-1-2 3-2-3-3 1-3-3 1-3-3-2 3-2-1-3 3-3 3 1zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+      cool: "M9 13V5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0M12 9v9m6-12h3m-3 4h2",
+      brake:
+        "M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M4 5q-6 7 0 14M20 5q6 7 0 14M12 9v4m0 2v.1",
+      axle: "M3 5h4v6H3zM17 5h4v6h-4zM3 15h4v6H3zM17 15h4v6h-4zM7 8h10M7 18h10M12 8v10",
+      steer:
+        "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 11h7l3 3 3-3h7M12 14v8",
+      wash: "M4 19 2 10q10-4 20 0l-2 9q-8-2-16 0M12 16l5-6M8 5 6 3m6 1V2m4 3 2-2",
+      air: "M12 2v20M3 7l18 10M3 17L21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1",
+      drop: "M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2M8 15q0 3 3 3",
+    };
+    function icon(k, n = 19) {
+      return (
+        '<svg aria-hidden="true" width="' +
+        n +
+        '" height="' +
+        n +
+        '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        paths[k] +
+        '"/></svg>'
+      );
+    }
+    $(".wave").innerHTML = Array.from(
+      { length: 38 },
+      (_, i) =>
+        '<path fill="none" stroke="#619799" d="M0 ' +
+        (360 - i * 3) +
+        " Q200 " +
+        (380 - i * 9) +
+        " 350 " +
+        (185 - i * 5) +
+        " T660 " +
+        (65 - i * 7) +
+        '"/>',
+    ).join("");
+    for (const [s, k] of [
+      ["#about", "book"],
+      ["#choose", "params"],
+      [".searchbox", "search"],
+      [".close", "close"],
+    ])
+      $(s).insertAdjacentHTML("afterbegin", icon(k));
+    const [
+      docs,
+      vinIndex,
+      wmi,
+      historic,
+      [variants, fluidRows],
+      docLinks,
+      extraLabels,
+      oemSpecs = [],
+      oemSources = [],
+    ] = JSON.parse($("#catalog").textContent);
+    const prefixes = new Map();
+    for (const [pattern, entry] of Object.entries(vinIndex)) {
+      const prefix = pattern.slice(0, 8),
+        model = entry.split("|").slice(0, 2).join("|");
+      if (!prefixes.has(prefix)) prefixes.set(prefix, model);
+      else if (prefixes.get(prefix) !== model) prefixes.set(prefix, null);
+    }
+    // 10-й знак VIN як модельний рік — лише якщо це підтверджують інші шаблони з тими самими 8 знаками.
+    const yearCodes = "ABCDEFGHJKLMNPRSTVWXY123456789";
+    function vinYear(z) {
+      const i = yearCodes.indexOf(z[9]);
+      if (i < 0) return 0;
+      const known = [];
+      for (const ch of yearCodes) {
+        const e = vinIndex[z.slice(0, 8) + ch];
+        if (e) known.push([ch, +e.split("|")[2]]);
+      }
+      const year = (ch, shift) => 1980 + yearCodes.indexOf(ch) + shift;
+      for (const shift of [30, 0])
+        if (known.length && known.every(([ch, y]) => Math.abs(year(ch, shift) - y) <= 1) && year(z[9], shift) <= 2027) return year(z[9], shift);
+      return 0;
+    }
+    const ua = "Україна",
+      us = "США",
+      eu = "Європа",
+      ca = "Канада",
+      unk = "Не зазначено",
+      none = "Інтервал не вказано",
+      check = "Звірити за VIN",
+      repair = "Під час ремонту",
+      fill = "Повна місткість",
+      oil = "Моторна олива",
+      brake = "Гальмівна рідина",
+      cool = "Охолоджувальна рідина",
+      ac = "Холодоагент",
+      comp = "Олива компресора",
+      wash = "Омивач",
+      filter = "З фільтром";
+    const goods = [
+      "Motul 8100 ECO-LITE 0W-20 · API SQ-RC, ILSAC GF-7A",
+      "Motul 8100 ECO-NERGY 5W-30 · ACEA A5/B5",
+      "Motul 8100 X-CLEAN+ 5W-30 · ACEA C3, VW 504 00 / 507 00",
+      "Motul 8100 X-CESS GEN2 5W-40 · ACEA A3/B4, VW 502 00 / 505 00",
+      "Motul DOT 3/4 · FMVSS 116 DOT 3 і DOT 4 · арт. 105835",
+      "Mazda ATF-FZ · арт. 8300-77-246",
+      "Mazda FL-22 · готова суміш · арт. L247-CL-005 4X",
+    ];
+    const cars = [];
+    // ---- Посилання на джерела ----
+    const pdfSrc = {
+      xado: ["https://xadoshop.ro/wp-content/uploads/2024/02/Catalog-uleiuri-autoturisme-XADO-pana-in-20121.pdf", "XADO 2012"],
+      hella: ["https://iam-net.eu/images/IAM-NET_Download/Hella/ec-fuellmengenhandbuch.pdf", "HELLA 2013/14"],
+      aral: ["https://fip.de/fileadmin/user_data/downloads/broschuere/170910_Aral_Oelwegweiser_PKW_DE-EN.PDF", "Aral 2016"],
+      ac: ["https://aircotechniek-production.s3.eu-central-1.amazonaws.com/documents/handbuch-fuellmengen.pdf", "MAHLE"],
+    };
+    const urlRe = /(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/[^\s<"·]*/gi;
+    function href(u) {
+      u = String(u).replace(/[.,;)]+$/, "");
+      return /^https?:/i.test(u) ? u : "https://" + u;
+    }
+    function link(u, label) {
+      return u
+        ? '<a href="' + esc(href(u)) + '" target="_blank" rel="noopener">' + esc(label || u) + "</a>"
+        : esc(label || "");
+    }
+    function linkify(html) {
+      return String(html).replace(urlRe, (u) => link(u, u.replace(/[.,;)]+$/, "")) + u.slice(u.replace(/[.,;)]+$/, "").length));
+    }
+    function rowLink(kind, source, k) {
+      if (pdfSrc[kind])
+        return [pdfSrc[kind][0] + "#page=" + source, pdfSrc[kind][1] + " · PDF с. " + source];
+      if (kind === "cc") {
+        const sec = { oil: "engine_oil", gear: "gear_oil", axle: "gear_oil", brake: "brake_oil", cool: "coolant" }[k];
+        return sec
+          ? ["https://cararac.com/" + sec + "/" + String(source).split(" · ")[0],
+             "Cararac · розділ " + { engine_oil: "«Моторна олива»", gear_oil: "«Трансмісійна олива»", brake_oil: "«Гальмівна рідина»", coolant: "«Антифриз»" }[sec]]
+          : null;
+      }
+      if (kind === "ref")
+        return ["https://oils-finder.com/index.php?model_code=" + source, "Oils-Finder · " + source];
+      const u = String(source).match(urlRe)?.[0];
+      return u ? [u, String(source).split(" · ").filter((x) => !x.match(urlRe)).slice(0, 3).join(" · ")] : null;
+    }
+    function pageLink(c, p) {
+      if (!p) return "";
+      const u = docLinks[c.id];
+      if (!u) return link("cardir.ru/istochnik/" + c.id + "/", p);
+      const at = /\.pdf($|\?)/i.test(u) ? "#page=" + p : "";
+      return link(u + at, p) + (/^https?:\/\/[^/]+\.ru(:\d+)?\//i.test(u) ? " <small>" + link("https://web.archive.org/web/2022if_/" + u + at, "архів") + "</small>" : "");
+    }
+    // ---- Допуски виробника (шар OEM) ----
+    const sysNames = {
+      oil: "Моторна олива", mt: "МКПП", at: "АКПП", cvt: "Варіатор (CVT)", dct: "Робот (DSG/DCT)",
+      transfer: "Роздавальна коробка", axle: "Редуктор / диференціал", coolant: "Охолоджувальна рідина",
+      brake: "Гальмівна рідина", clutch: "Привід зчеплення", steering: "Підсилювач керма",
+      ac_refrigerant: "Холодоагент", ac_oil: "Олива компресора", ev_reducer: "Редуктор електропривода",
+      ev_coolant: "Охолодження батареї й інвертора",
+    };
+    const sysOrder = Object.keys(sysNames);
+    const sysGroup = { oil: "oil", mt: "gear", at: "gear", cvt: "gear", dct: "gear", transfer: "gear", axle: "gear",
+      ev_reducer: "gear", coolant: "cool", ev_coolant: "cool", brake: "brake", clutch: "brake", steering: "steer",
+      ac_refrigerant: "air", ac_oil: "air" };
+    const specIndex = new Map();
+    for (const r of oemSpecs) {
+      if (r[0] === "Toyota" && r[1] === "Hi-Lux") r[1] = "Hilux";
+      if (r[0] === "Citroen" && r[1] === "Zx") r[1] = "ZX";
+      const key = r[0] + "|" + r[1];
+      if (!specIndex.has(key)) specIndex.set(key, []);
+      specIndex.get(key).push(r);
+    }
+    function specsFor(c) {
+      const rows = specIndex.get(c.b + "|" + c.m) || [];
+      const ys = (c.ys || []).filter((y) => /^\d{4}$/.test(y)).map(Number);
+      // Відомий рік авто (пошук або VIN) відсікає рядки інших поколінь із тієї самої картки.
+      const one = c === current && +chosenYear;
+      const lo = one || Math.min(...ys), hi = one || Math.max(...ys);
+      return (ys.length ? rows.filter((r) => r[2] <= hi && r[3] >= lo) : rows.slice()).sort(
+        (a, b) => sysOrder.indexOf(a[5]) - sysOrder.indexOf(b[5]) || a[2] - b[2] || collator.compare(a[4], b[4]),
+      );
+    }
+    // Вузол рядка: редуктор ділимо на передній і задній за описом модифікації.
+    const unitNames = { ...sysNames, front: "Передній редуктор", rear: "Задній редуктор" };
+    const chipNames = { oil: "Двигун", mt: "МКПП", at: "АКПП", cvt: "CVT", dct: "DCT", transfer: "Роздатка", front: "Передній редуктор",
+      rear: "Задній редуктор", axle: "Редуктор", coolant: "Антифриз", brake: "Гальма", clutch: "Зчеплення", steering: "Кермо",
+      ac_refrigerant: "Холодоагент", ac_oil: "Олива компресора", ev_reducer: "Редуктор електропривода", ev_coolant: "Охолодження батареї" };
+    const frontRe = /front|fwd diff|перед/i, rearRe = /rear|задн|RDU/i;
+    function unitsOf(s, v, note) {
+      if (s !== "axle") return [s];
+      let f = frontRe.test(v), r = rearRe.test(v);
+      if (!f && !r) (f = frontRe.test(note)), (r = rearRe.test(note));
+      if (/front (?:and|&|\/) rear|both/i.test(v)) f = r = true;
+      return f && r ? ["front", "rear"] : f ? ["front"] : r ? ["rear"] : ["front", "rear", "axle"];
+    }
+    const unitLabel = (s, u) => (s !== "axle" ? sysNames[s] : u.length === 1 ? unitNames[u[0]] : u.length === 2 ? "Передній і задній редуктори" : sysNames.axle);
+    // Моделі, для яких у базі є ознака повного приводу.
+    const awdRe = /полн\S* привод|полнопривод|повн\S* привод|все колеса|4WD|AWD|4x4|4х4|раздат|роздав|quattro|4matic|xdrive|4motion/i;
+    const driveRe = /дифф?еренц|диференц|раздат|роздав|редуктор|(?:передн|задн)\S* мост/i;
+    const awdCache = new Map();
+    function isAwd(c) {
+      const key = c.b + "|" + c.m;
+      if (!awdCache.has(key))
+        awdCache.set(key,
+          (specIndex.get(key) || []).some((r) => r[5] === "transfer" || awdRe.test(r[4])) ||
+          (siblings.get(key) || []).some((x) => awdRe.test(x.v) || (x.records || []).some((r) => awdRe.test(r[1])) || (x.items || []).some((r) => awdRe.test(r[1]))));
+      return awdCache.get(key);
+    }
+    const hasDrive = (c) =>
+      (c.records || []).some((r) => /^gearbox_oil_(spec|volume)$/.test(r[0]) && driveRe.test(r[1])) ||
+      (c.items || []).some((r) => r[0] === "axle" || driveRe.test(r[1])) ||
+      specsFor(c).some((r) => r[5] === "axle" || r[5] === "transfer");
+    let unit = "";
+    function oemPanel(c) {
+      const rows = specsFor(c).map((r) => [r, unitsOf(r[5], r[4], r[10])]);
+      const order = Object.keys(chipNames);
+      const have = new Set(rows.flatMap(([, u]) => u));
+      const cardDrive = (re) => (c.records || []).some((r) => r[0] === "gearbox_oil_spec" && re.test(r[1])) || (c.items || []).some((r) => re.test(r[1]));
+      const lost = isAwd(c)
+        ? [["transfer", /раздат|роздав/i], ["front", /перед/i], ["rear", /задн/i]].filter(([u, re]) => !have.has(u) && !cardDrive(re)).map(([u]) => u)
+        : [];
+      const doc = docLinks[c.id] || (siblings.get(c.b + "|" + c.m) || []).filter((x) => x.ys.some((y) => c.ys.includes(y))).map((x) => docLinks[x.id]).find(Boolean);
+      const gap = lost.length
+        ? '<p class="notice gap" data-u="' + lost.join(" ") + '"><b>' + lost.map((u) => unitNames[u]).join(", ") +
+          " — даних у базі немає.</b> Стосується повнопривідних версій; у деяких моделей цього вузла немає або він має спільну оливу з коробкою. " +
+          (doc ? "Перевірте розділ «Заправні ємності» в " + link(doc, "посібнику") + "." : "Перевірте документацію виробника.") + "</p>"
+        : "";
+      if (!rows.length)
+        return '<section class="oem">' + gap + '<p class="note">Допуски виробника для цієї моделі ще не знайдено в документах із відкритим доступом. Визначайте рідину за кодом агрегату та документацією виробника.</p></section>';
+      const h = ["Вузол · роки · модифікація", "Вимога виробника", "Допустимі альтернативи · оригінал", "Джерело"];
+      const chips = order.filter((u) => have.has(u) && u !== "axle");
+      return (
+        '<section class="oem" id="oem"><h3>' + icon("check", 17) + "Допуски для підбору замінника <span>· " + rows.length +
+        '</span></h3><p class="note">Стандарти й допуски з документації виробника або з підбору виробника мастил. Рядки охоплюють покоління моделі. Модифікацію звіряйте за кодом двигуна й коробки.</p>' +
+        '<div class="units" role="group" aria-label="Вузол">' + ["", ...chips].map((u) => '<button data-unit="' + u + '">' + (chipNames[u] || "Усі вузли") + "</button>").join("") + "</div>" + gap +
+        '<article><div class="row thead">' +
+        h.map((x) => "<div>" + x + "</div>").join("") + "</div>" +
+        rows.sort(([a, u], [b, w]) => order.indexOf(u[0]) - order.indexOf(w[0])).map(([[b, m, from, to, v, s, vis, std, alt, prod, note, si, tier, cap, intv], us]) => {
+          const [u, ...lab] = (oemSources[si] || "").split(" · ");
+          return '<div class="row" data-u="' + us.join(" ") + '">' + cells([
+            "<b>" + esc(unitLabel(s, us)) + "</b><small>" + esc(from === to ? from : from + "–" + to) + " · " + esc(v === "all" ? "усі модифікації" : v) + "</small>",
+            "<b>" + esc([vis, std].filter(Boolean).join(" · ") || "—") + "</b>" + (cap ? "<small>Об’єм: " + esc(cap) + "</small>" : "") + (intv ? "<small>Інтервал: " + esc(intv) + "</small>" : "") + (note ? "<small>" + esc(note) + "</small>" : ""),
+            esc(alt || "—") + (prod ? "<small>Оригінал: " + esc(prod) + "</small>" : ""),
+            link(u, lab.join(" · ") || u) + "<small>" + (tier === "oem" ? "Документ виробника авто" : "Підбір виробника мастил") + "</small>",
+          ], h) + "</div>";
+        }).join("") + "</article></section>"
+      );
+    }
+    function showUnit(u) {
+      const box = $("#oem");
+      if (!box) return;
+      if (u && !box.querySelector('[data-unit="' + u + '"]') && !box.querySelector('.gap[data-u~="' + u + '"]')) u = "";
+      unit = u;
+      box.querySelectorAll("[data-unit]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.unit === u);
+        b.setAttribute("aria-pressed", b.dataset.unit === u);
+      });
+      box.querySelectorAll(".row[data-u]").forEach((r) => (r.hidden = !!u && !r.dataset.u.split(" ").includes(u)));
+    }
+    // «L200 передній редуктор» → вузол окремо, решта запиту — авто.
+    const unitWords = [
+      ["front", /передн\S*\s+(?:редуктор|міст|мост|диф)\S*|(?:редуктор|міст|мост|диф\S*)\s+передн\S*/i],
+      ["rear", /задн\S*\s+(?:редуктор|міст|мост|диф)\S*|(?:редуктор|міст|мост|диф\S*)\s+задн\S*/i],
+      ["transfer", /(?:роздавальн\S*|раздаточн\S*)(?:\s+короб\S*)?|роздатк\S*|раздатк\S*/i],
+      ["front", /редуктор\S*|диференціал\S*|дифференциал\S*/i],
+    ];
+    function splitUnit(raw) {
+      for (const [u, re] of unitWords) if (re.test(raw)) return [u, raw.replace(re, " ").replace(/\s+/g, " ").trim()];
+      return ["", raw];
+    }
+
+    // ---- Звіт про прогалини ----
+    const stdRe = {
+      oil: /API|ACEA|ILSAC|VW ?50\d|MB[- ]?2\d\d|BMW|LL-?0|Longlife|dexos|RN ?0\d|RN17|WSS|M2C|GM ?\d|9\.55535|B71|C30|JASO|STJLR|ГОСТ|ТУ|Genuine|Motorcraft|Mopar|MS-?\d|CCMC/i,
+      gear: /GL-?\s?[345]|API|Dexron|Mercon|ATF|CVT|DCT|DSG|G ?0\d\d|MB ?23\d|236\.|ZF|LT ?71141|TL ?52|SP-?I|WS\b|T-?IV|Matic|JWS|NS-|DiaQueen|ULV|Genuine|Mopar|MS-?\d|WSS|M2C|SAE J|Pentosin|LSD|ТАД|ТАП|ТМ-|ДСТУ|ГОСТ|Hypoid/i,
+      cool: /G ?1[123]|G ?4[08]|G ?05|G ?3[03]|TL ?774|MB ?32[56]|Long ?Life|LLC|OAT|HOAT|ASTM|BS ?6580|DEX-?COOL|WSS|M97B|Type ?[ABCD2]|Paraflu|Glysantin|Glacelf|Glaceol|Mopar|MS-?\d|силікат|силикат|Тосол|ОЖ|етиленгл|этиленгл|ethylene|glycol|FL-?22|Coolant|N ?600/i,
+      brake: /DOT|FMVSS|ISO ?4925|SAE ?J ?17\d\d|LHM|Hydraulan|Нева|Роса|БСК|class|клас/i,
+      steer: /Dexron|ATF|PSF|CHF|G ?00[249]|Pentosin|LHM|MB ?236|MB ?345|Hydraulan|Genuine|Mopar|MS-?\d|WSS|Mercon/i,
+      air: /R-?\s?134|R-?\s?1234|R-?\s?12\b|R-?\s?744|PAG|POE|ND-?\d|SP-?\d|ZXL/i,
+    };
+    const recSys = { oil_spec: "oil", oil_viscosity: "oil", gearbox_oil_spec: "gear", coolant_spec: "cool", brake_fluid_spec: "brake",
+      power_steering_fluid: "steer", ac_refrigerant_type: "air", ac_compressor_oil: "air" };
+    const recPres = { oil_volume_with_filter: "oil", oil_volume_total: "oil", oil_volume_no_filter: "oil", oil_change_interval_km: "oil",
+      gearbox_oil_volume: "gear", gearbox_oil_interval_km: "gear", coolant_volume: "cool", coolant_interval: "cool",
+      brake_fluid_volume: "brake", brake_fluid_interval: "brake", power_steering_fluid_volume: "steer", ac_refrigerant_amount: "air", ...recSys };
+    const itemSys = { oil: "oil", gear: "gear", axle: "gear", cool: "cool", brake: "brake", drop: "steer", steer: "steer", air: "air" };
+    function cardStd(c) {
+      const pres = new Set(), std = new Set();
+      if (c.records)
+        for (const [k, q, v, u] of c.records) {
+          const s = recPres[k];
+          if (!s) continue;
+          pres.add(s);
+          if (recSys[k] && stdRe[s].test(v + " " + u + " " + q)) std.add(s);
+        }
+      else
+        for (const [k, n, s, t] of c.items) {
+          const g = itemSys[k];
+          if (!g) continue;
+          pres.add(g);
+          if (stdRe[g].test(String(s).replace(/^XADO.*/, "") + " " + (c.kind === "xado" ? "" : t))) std.add(g);
+        }
+      return { pres, std };
+    }
+    const repSys = ["oil", "gear", "cool", "brake", "steer", "air"],
+      repNames = { oil: "Моторна олива", gear: "Трансмісія (МКПП, АКПП, CVT, DCT, редуктори)", cool: "Охолоджувальна рідина", brake: "Гальмівна рідина", steer: "Підсилювач керма", air: "Кондиціонер (холодоагент, олива)" };
+    const isManual = (c) => (c.records && !c.general) || ["factory"].includes(sourceType(c)) || c.kind === "manual" || c.kind === "oem";
+    function buildReport() {
+      const models = [...siblings].map(([key, set]) => {
+        const m = { key, b: set[0].b, pres: new Set(), std: new Set(), oem: new Set(), oemDoc: new Set(), manual: set.some(isManual), years: new Set(), myears: new Set(), syears: {} };
+        for (const c of set) {
+          const { pres, std } = cardStd(c);
+          pres.forEach((s) => m.pres.add(s));
+          std.forEach((s) => m.std.add(s));
+          const ys = c.ys.filter((y) => /^\d{4}$/.test(y)).map(Number);
+          ys.forEach((y) => m.years.add(y));
+          if (isManual(c)) ys.forEach((y) => m.myears.add(y));
+          for (const s of std) ys.forEach((y) => (m.syears[s] ??= new Set()).add(y));
+        }
+        for (const r of specIndex.get(key) || []) {
+          const g = sysGroup[r[5]];
+          if (!g) continue;
+          m.oem.add(g);
+          if (r[12] === "oem") { m.oemDoc.add(g); m.manual = true; }
+          for (let y = r[2]; y <= r[3]; y++) {
+            (m.syears[g] ??= new Set()).add(y);
+            if (r[12] === "oem") m.myears.add(y);
+          }
+        }
+        return m;
+      });
+      const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
+      const cell = (a, b) => "<td>" + a + " <small>" + pct(a, b) + "</small></td>";
+      const tbl = (head, rows) => '<div class="scroll"><table class="audit rep"><thead><tr>' + head.map((x) => "<th>" + x + "</th>").join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table></div>";
+      const N = models.length;
+      let html = '<div class="sources"><p>Звіт рахує моделі (марка + модель). Система вважається покритою допуском, якщо хоча б одна картка моделі або рядок «Допуски для підбору замінника» містить стандарт: API/ACEA/допуск виробника для оливи, GL-клас чи назву рідини для трансмісії, тип антифризу, клас DOT тощо. Сама лише в’язкість або «за приписом виробника» допуском не вважається.</p></div>';
+      // 1. За типом рідини
+      html += "<h3>Покриття за типом рідини</h3>" + tbl(
+        ["Система", "Є дані", "Допуск у картках", "Допуск виробника (новий шар)", "Разом із допуском", "Прогалина (є дані, немає допуску)"],
+        repSys.map((s) => {
+          const p = models.filter((m) => m.pres.has(s) || m.oem.has(s)).length,
+            a = models.filter((m) => m.std.has(s)).length,
+            o = models.filter((m) => m.oem.has(s)).length,
+            t = models.filter((m) => m.std.has(s) || m.oem.has(s)).length;
+          return "<tr><td>" + repNames[s] + "</td><td>" + p + "</td>" + cell(a, p) + cell(o, p) + cell(t, p) + "<td><b>" + (p - t) + "</b> <small>" + pct(p - t, p) + "</small></td></tr>";
+        }),
+      );
+      // 2. За роками
+      const spans = [];
+      for (let y = 1990; y <= 2026; y += 5) spans.push([y, Math.min(y + 4, 2026)]);
+      const inSpan = (set, [a, b]) => { if (!set) return false; for (let y = a; y <= b; y++) if (set.has(y)) return true; return false; };
+      html += "<h3>Покриття за роками випуску</h3>" + tbl(
+        ["Роки", "Моделей у базі", "З документацією виробника", "Допуск оливи", "Допуск КПП", "Тип антифризу", "Клас гальмівної"],
+        spans.map((sp) => {
+          const ms = models.filter((m) => inSpan(m.years, sp) || ["oil", "gear", "cool", "brake"].some((s) => inSpan(m.syears[s], sp)));
+          return "<tr><td>" + sp[0] + "–" + sp[1] + "</td><td>" + ms.length + "</td>" + cell(ms.filter((m) => inSpan(m.myears, sp)).length, ms.length) +
+            ["oil", "gear", "cool", "brake"].map((s) => cell(ms.filter((m) => inSpan(m.syears[s], sp)).length, ms.length)).join("") + "</tr>";
+        }),
+      );
+      // 3. Марки, популярні в Україні
+      const brands = ["Volkswagen", "Audi", "Tesla", "Nissan", "Renault", "BMW", "Hyundai", "Ford", "Kia", "Skoda", "Toyota", "Mercedes-Benz", "Chevrolet", "Opel", "Mazda", "Mitsubishi", "Peugeot", "Citroen", "Honda", "Lexus", "Volvo", "Subaru", "Daewoo", "Lada", "ЗАЗ", "BYD", "FIAT", "Jeep", "Land Rover", "Porsche"].filter((b) => siblings.size && cars.some((c) => c.b === b));
+      html += '<h3>Марки, популярні в Україні</h3><p class="note">Перші 10 — рейтинг марок уживаних авто, ввезених в Україну у 2025 році (Інститут досліджень авторинку, ' + link("https://mind.ua/news/20299509-v-ukrayinu-v-2025-roci-vvezli-majzhe-279-000-uzhivanih-avto-import-zris-na-22", "mind.ua, 07.01.2026") + '). Далі — інші поширені в автопарку України марки. Відсоток — частка моделей марки з допуском для системи.</p>' + tbl(
+        ["Марка", "Моделей", "З документацією виробника", "Олива", "КПП", "Антифриз", "Гальма"],
+        brands.map((b) => {
+          const ms = models.filter((m) => m.b === b);
+          return "<tr><td>" + esc(b) + "</td><td>" + ms.length + "</td>" + cell(ms.filter((m) => m.manual).length, ms.length) +
+            ["oil", "gear", "cool", "brake"].map((s) => cell(ms.filter((m) => m.std.has(s) || m.oem.has(s)).length, ms.length)).join("") + "</tr>";
+        }),
+      );
+      // 4. За джерелами
+      const st = {};
+      for (const c of cars) { const t = sourceType(c); st[t] = (st[t] || 0) + 1; }
+      const manualN = models.filter((m) => m.manual).length;
+      const srcNames = { factory: "Заводські карти (Mazda, VW, Tesla, Subaru)", docs: "Витяги з посібників виробника · CarDir", notes: "Довідки за моделлю · CarDir", manual: "Сервісна документація виробника (GM, Daewoo тощо)", cc: "Cararac", xado: "XADO, 2012", hella: "HELLA, 2013/14", ac: "MAHLE, кондиціонери", ref: "Oils-Finder", aral: "Aral, 2016", other: "Інші довідники", oem: "Нові моделі з документів виробника (допуски, об’єми, інтервали)" };
+      html += "<h3>Покриття документацією виробника та відкритими джерелами</h3>" + tbl(
+        ["Показник", "Моделей"],
+        [
+          "<tr><td>Є документ виробника (посібник, сервісна документація, рядки допусків із документів виробника)</td>" + cell(manualN, N) + "</tr>",
+          "<tr><td>Лише незалежні довідники (Cararac, XADO, HELLA, Aral, MAHLE, Oils-Finder)</td>" + cell(N - manualN, N) + "</tr>",
+          "<tr><td>Рядки допусків із документів виробника</td>" + cell(models.filter((m) => m.oemDoc.size).length, N) + "</tr>",
+          "<tr><td>Рядки допусків лише з підбору виробників мастил</td>" + cell(models.filter((m) => m.oem.size && !m.oemDoc.size).length, N) + "</tr>",
+        ],
+      ) + tbl(["Тип джерела", "Карток"], Object.entries(st).sort((a, b) => b[1] - a[1]).map(([t, n]) => "<tr><td>" + (srcNames[t] || t) + "</td><td>" + n.toLocaleString("uk") + "</td></tr>"));
+      // 5. Залишкові прогалини
+      html += "<h3>Моделі без допуску</h3>" + repSys.map((s) => {
+        const miss = models.filter((m) => (m.pres.has(s)) && !m.std.has(s) && !m.oem.has(s)).map((m) => m.key.replace("|", " "));
+        return "<details class=\"ref\"><summary>" + repNames[s] + " · " + miss.length + "</summary><div class=\"sources\"><p>" + (miss.length ? miss.map(esc).join(" · ") : "Прогалин немає.") + "</p></div></details>";
+      }).join("");
+      return html;
+    }
+    function openReport() {
+      openDialog("Звіт про прогалини", buildReport());
+    }
+
+    // ---- Картки моделей, яких немає в інших джерелах (лише документи виробника) ----
+    const sysItem = { oil: "oil", mt: "gear", at: "gear", cvt: "gear", dct: "gear", transfer: "gear", ev_reducer: "gear", axle: "axle",
+      coolant: "cool", ev_coolant: "cool", brake: "brake", clutch: "brake", steering: "drop", ac_refrigerant: "air", ac_oil: "air" };
+    function oemCards(known) {
+      const spans = new Map();
+      for (const [key, rows] of specIndex) {
+        if (known.has(key)) continue;
+        for (const r of rows) {
+          const k = key + "|" + r[2] + "|" + r[3];
+          if (!spans.has(k)) spans.set(k, []);
+          spans.get(k).push(r);
+        }
+      }
+      for (const rows of spans.values()) {
+        const [b, m, from, to] = rows[0];
+        rows.sort((a, c) => sysOrder.indexOf(a[5]) - sysOrder.indexOf(c[5]) || collator.compare(a[4], c[4]));
+        const y = from === to ? String(from) : from + "–" + to;
+        const srcs = [...new Set(rows.map((r) => oemSources[r[11]]))];
+        cars.push({
+          b, m, y, ys: years(y), r: unk, kind: "oem", badge: "Документи виробника · допуски",
+          v: [...new Set(rows.map((r) => r[4]).filter((x) => x && x !== "all"))].slice(0, 3).join(" · ") || "Усі модифікації",
+          items: rows.map(([, , , , v, s, vis, std, alt, prod, note, si, tier, cap, intv]) => {
+            const [u, ...lab] = (oemSources[si] || "").split(" · ");
+            return [sysItem[s] || "drop", esc(sysNames[s] || s) + (v && v !== "all" ? "<small>" + esc(v) + "</small>" : ""),
+              esc([vis, std].filter(Boolean).join(" · ") || "—"), esc(alt || ""), esc(cap || "—"), "", esc(intv || "Див. документ"), "",
+              esc([note, prod ? "Оригінал: " + prod : "", tier === "oem" ? "" : "Джерело — підбір виробника мастил."].filter(Boolean).join(" ")), [], [u, lab.join(" · ") || u]];
+          }),
+          notice: "Модель відсутня в інших довідниках. Картку складено з документів виробника: посилання є в кожному рядку. Звірте модифікацію за кодом двигуна й коробки.",
+          source: srcs.join(" ; "),
+        });
+      }
+    }
+    function add(b, m, y, r, v, items, source, notice = "") {
+      cars.push({ b, m, y: String(y), r, v, items, source, notice });
+    }
+    const mbase =
+        "owners-manual.mazda.com/gen/en/cx-5/cx-5_8hy2ee19l/contents/",
+      mbUSA = "www.mazdausa.com/static/manuals/2018/mazda3/contents/";
+    function mazda(m, r, e, drive, mt = false, prefix = "") {
+      const cx = m === "CX-5",
+        diesel = e === "2.2",
+        two = e === "2.0",
+        awd = drive === "AWD",
+        can = r === ca,
+        items = [],
+        qty = diesel ? "5,1" : two ? "4,2" : "4,5";
+      const v =
+        "SKYACTIV-" +
+        (diesel ? "D" : "G") +
+        " " +
+        e +
+        " · " +
+        (mt ? "МКПП" : "АКПП") +
+        " · " +
+        drive +
+        (prefix ? " · " + prefix : "") +
+        (cx ? " · ліве кермо" : "");
+      items.push([
+        "oil",
+        oil,
+        diesel ? "0W-30 / 5W-30" : cx ? "0W-20 / 5W-30" : "SAE 0W-20",
+        diesel
+          ? "ACEA C3"
+          : cx
+            ? "API SN або вище чи ACEA A5/B5"
+            : "API Certified for Gasoline Engines",
+        qty + " л",
+        filter,
+        cx
+          ? (diesel && r === ua ? "10 000" : "20 000") + " км"
+          : can
+            ? "8 000 км"
+            : "До 12 000 км",
+        can ? "або 6 місяців" : "або 12 місяців · за індикатором",
+        "Без заміни фільтра — " +
+          (diesel ? "4,8" : two ? "4,0" : "4,3") +
+          " л. Після заміни скинути лічильник оливи. " +
+          (cx
+            ? (diesel && r === ua
+                ? "Важкі умови — 5 000 км або 6 місяців."
+                : "Важкі умови (пил, затори, часті короткі поїздки) — не більше ніж 10 000 км.") +
+              (r === ua && !diesel
+                ? " Mazda Україна рекомендує першу заміну на 5 000 км."
+                : "")
+            : can
+              ? "Фіксований графік Канади."
+              : "За важких умов перевірити графік 2. Фіксований режим — 8 000 км або 6 місяців. Перевірити знак сертифікації API на каністрі."),
+        diesel ? [2] : cx ? [0, 1] : [0],
+      ]);
+      items.push([
+        "gear",
+        mt ? "Олива МКПП" : "Рідина АКПП",
+        mt ? "SAE 75W-80" : "Mazda ATF-FZ",
+        mt ? "API GL-4" : "Оригінальна ATF FZ",
+        mt
+          ? two
+            ? "1,70 л"
+            : "1,65 л"
+          : !cx || two
+            ? "7,8 л"
+            : diesel
+              ? "8,0 л"
+              : "7,8 / 8,0 л",
+        fill,
+        none,
+        "За процедурою Mazda",
+        cx && !two && !diesel
+          ? "З відключенням циліндрів — 8,0 л, без нього — 7,8 л. Звірити комплектацію перед роботою."
+          : "Залишок у системі залежить від способу зливання.",
+        mt ? [] : [5],
+      ]);
+      items.push([
+        "cool",
+        cool,
+        "Mazda FL-22",
+        "Тип FL-22",
+        (cx
+          ? diesel
+            ? "8,3"
+            : two
+              ? "7,4"
+              : "7,5"
+          : two
+            ? mt && prefix === "JM1"
+              ? "6,3"
+              : mt
+                ? "6,2"
+                : "6,5"
+            : mt
+              ? "6,5"
+              : prefix === "JM1"
+                ? "6,8"
+                : "6,7") + " л",
+        fill,
+        cx ? "200 000 км" : "192 000 км",
+        "або 10 років · вперше",
+        "Далі кожні " +
+          (cx ? "100 000" : "96 000") +
+          " км або 5 років. Перевірити маркування FL-22.",
+        [6],
+      ]);
+      items.push([
+        "brake",
+        mt ? "Гальма та зчеплення" : brake,
+        cx ? "DOT 3 / DOT 4" : "DOT 3",
+        "FMVSS 116 або SAE J1703",
+        "—",
+        "Об’єм не вказано",
+        cx ? "Кожне друге ТО" : none,
+        cx ? "до 40 000 км / 2 років" : "Перевірка рівня",
+        cx
+          ? "За інтенсивного гальмування або дуже високої вологості замінювати щороку."
+          : "Перевірити стан та рівень за регламентом.",
+        [4],
+      ]);
+      if (awd)
+        for (const [n, q] of [
+          ["Роздавальна коробка", "0,45"],
+          ["Задній редуктор", "0,35"],
+        ])
+          items.push([
+            "axle",
+            n,
+            "Mazda SG1",
+            "Long Life Hypoid Gear Oil",
+            q + " л",
+            fill,
+            "Після занурення",
+            "у воду",
+            "Після занурення вузла у воду замінити оливу.",
+          ]);
+      if (diesel)
+        items.push([
+          "drop",
+          "AdBlue",
+          "Для SCR",
+          "За наявності",
+          "—",
+          check,
+          "На кожному ТО",
+          "Контроль та долив",
+          "На кожному третьому ТО врахувати річний пробіг. Якщо менше 10 000 км — замінити вміст бака, понад 10 000 км — долити.",
+        ]);
+      items.push(
+        [
+          "air",
+          ac + " й олива",
+          "За табличкою A/C",
+          "Звірити тип компресора",
+          "—",
+          check,
+          repair,
+          "",
+          "У використаній таблиці немає заправної маси. Потрібні табличка авто та сервісна процедура.",
+        ],
+        [
+          "drop",
+          wash,
+          "Сезонна рідина",
+          "За температурою довкілля",
+          "—",
+          "За рівнем",
+          "За потреби",
+          "",
+          "Перевірити рівень і морозостійкість.",
+        ],
+      );
+      add(
+        "Mazda",
+        m,
+        cx ? 2020 : 2018,
+        r,
+        v,
+        items,
+        cx
+          ? "Mazda CX-5 · 8HY2-EE-19L · " +
+              mbase +
+              "10020103.html, 10020104.html, 07020101.html" +
+              (r === ua
+                ? " · Mazda Україна · mazda.ua/files/" +
+                  (diesel
+                    ? "0/b/0b622fd-mazda-cx-5-d2.2-at-2017-.pdf"
+                    : "5/d/5d52072-mazda-cx-5-2.02.5at-2017-2021.pdf")
+                : "")
+          : "Mazda3 2018 · " +
+              mbUSA +
+              "10020103.html, 10020104.html, 07030402.html, 07020201.html, 07020202.html",
+        r === ua
+          ? (!diesel
+              ? "Карта ТО Mazda Україна (Euro 6) вказує " +
+                (two ? "4,3" : "4,6") +
+                " л оливи, посібник із фільтром — " +
+                qty +
+                " л. "
+              : "") +
+              (awd
+                ? "Для редуктора " +
+                  (diesel
+                    ? "перевірте специфікацію"
+                    : "карта вказує 80W-90 (1 л), посібник — SG1 (0,35 л). Не заправляйте до уточнення") +
+                  " за VIN. "
+                : "") +
+              "Кінцевий рівень перевірити за процедурою Mazda."
+          : "",
+      );
+    }
+    for (const r of [ua, eu])
+      for (const [e, d] of [
+        ["2.5", "AWD"],
+        ["2.0", "FWD"],
+        ["2.0", "AWD"],
+        ["2.2", "AWD"],
+      ])
+        mazda("CX-5", r, e, d);
+    for (const r of [us, ca])
+      for (const e of ["2.0", "2.5"])
+        for (const mt of [true, false])
+          for (const p of ["JM1", "3MZ"]) mazda("3", r, e, "FWD", mt, p);
+    function vag(m, e, g) {
+      const a = m !== "Passat",
+        td = e.includes("CVCA"),
+        dsg = g === "02E",
+        auto = g === "09G",
+        cv = g === "0AW",
+        tip = g === "0BK",
+        manual = !dsg && !auto && !tip && !cv;
+      const items = [
+        [
+          "oil",
+          oil,
+          td ? "SAE 5W-30" : "5W-40 / 5W-30" + (a ? " / 0W-40" : ""),
+          td ? "VW 507 00" : "VW 502 00",
+          a ? "4,6 л" : td ? "4,3 л" : "5,5 л",
+          filter,
+          a ? "Спершу 8 000 км" : "≈ 16 100 км",
+          a ? "далі ≈ 16 100 км / рік" : "10 000 миль",
+          "Синтетична олива. " +
+            (a
+              ? "Перше ТО також не пізніше ніж за рік."
+              : "Перевірити чинний перелік схвалених олив VW."),
+          [td ? 2 : 3],
+        ],
+      ];
+      const [pn, q, full] = {
+        "02E": ["182", "5,2", "7,2"],
+        "09G": ["540", "3,0", "7,0"],
+        "0A4": ["512", "1,9"],
+        "02Q": ["171", "2,3"],
+        "0AW": ["516", "5,5–7,0", "8,0"],
+        "0BK": ["162", "3,6–4,0", "8,6"],
+      }[g];
+      items.push([
+        "gear",
+        manual
+          ? "Олива МКПП"
+          : dsg
+            ? "Рідина DSG"
+            : cv
+              ? "Рідина CVT"
+              : "Рідина АКПП",
+        "G " + (auto ? "055" : tip ? "060" : "052") + " " + pn + " A2",
+        g,
+        q + " л",
+        full ? "Під час заміни" : fill,
+        dsg
+          ? "≈ 64 400 км"
+          : auto
+            ? "≈ 80 500 км"
+            : cv
+              ? "За графіком Audi"
+              : none,
+        dsg ? "40 000 миль · з фільтром" : auto ? "50 000 миль" : "",
+        full
+          ? "Первинне заповнення — " + full + " л. Звірити код коробки."
+          : "Перевірити процедуру в Elsa.",
+      ]);
+      if (a)
+        items.push([
+          "axle",
+          "Передній редуктор",
+          cv ? "G 055 190 A2" : "G 052 145 S2",
+          "",
+          cv ? "1,1 л" : "1,0 л",
+          fill,
+          none,
+          "",
+          "Первинна заправка.",
+        ]);
+      if (tip)
+        items.push(
+          [
+            "axle",
+            "Роздавальна коробка",
+            "G 055 145 A2",
+            "",
+            "0,8 л",
+            "Під час заміни",
+            none,
+            "",
+            "За процедурою Audi.",
+          ],
+          [
+            "axle",
+            "Задній редуктор",
+            "G 052 145 S2",
+            "0BD",
+            "1,0 л",
+            fill,
+            none,
+            "",
+            "Первинна заправка.",
+          ],
+        );
+      items.push(
+        [
+          "cool",
+          cool,
+          "G13",
+          "TL-VW 774 J",
+          td ? "8,0 л" : e.startsWith("3.6") ? "9,0 л" : "10,0 л",
+          fill,
+          none,
+          "",
+          "Концентрат розводити дистильованою водою за інструкцією виробника.",
+        ],
+        [
+          "brake",
+          manual ? "Гальма та зчеплення" : brake,
+          "FMVSS 116 DOT 4",
+          a ? "або SAE J1703" : "або VW 501 14",
+          a ? "1,0 л" : "1,2 л",
+          fill,
+          a ? "Кожні 2 роки" : "Через 3 роки",
+          a ? "Незалежно від пробігу" : "далі кожні 2 роки",
+          "B 000 750. Використовувати тільки нову рідину.",
+          [4],
+        ],
+        [
+          "air",
+          ac,
+          "R134a",
+          "A/C",
+          a ? "550 ± 15 г" : "575 ± 5 г",
+          fill,
+          repair,
+          "",
+          "Звірити з табличкою на автомобілі.",
+        ],
+        [
+          "air",
+          comp,
+          a ? "G 052 300 A2" : "G 052 200 A2",
+          a ? "PAG · Denso" : "PAG · Sanden",
+          a ? "150 ± 10 мл" : "110 ± 10 мл",
+          fill,
+          repair,
+          "",
+          "Врахувати залишок оливи в контурі.",
+        ],
+        [
+          "drop",
+          wash,
+          "G 052 164",
+          "",
+          "4,5 л",
+          fill,
+          "За потреби",
+          "",
+          "Перевірити морозостійкість.",
+        ],
+      );
+      if (td)
+        items.push([
+          "drop",
+          "AdBlue",
+          "ISO 22241-1",
+          "SCR",
+          "18,5 л",
+          fill,
+          "За індикатором",
+          "",
+          "Перевірити рівень під час ТО.",
+        ]);
+      add(
+        a ? "Audi" : "Volkswagen",
+        m,
+        2015,
+        us,
+        e + " · " + g + " · " + (tip ? "quattro" : "FWD"),
+        items,
+        (a
+          ? "Audi of America · SB-10068232-2280 · SB-10105668-2280"
+          : "Volkswagen Group of America · SB-10068283-2280 · " +
+            (td
+              ? "MC-10073608-2280"
+              : e.startsWith("3.6")
+                ? "MC-10120127-9999"
+                : "MC-10073607-2280")) +
+          " · NHTSA · Fluid Capacity Chart / Maintenance Schedule 2015",
+        "Перевірити актуальні номери деталей і процедуру за VIN в Elsa. Інтервали в кілометрах перераховано з миль.",
+      );
+    }
+    for (const g of ["09G", "0A4"]) vag("Passat", "1.8 TSI CPKA / CPRA", g);
+    for (const g of ["02E", "02Q"]) vag("Passat", "2.0 TDI CVCA", g);
+    vag("Passat", "3.6 CDVB", "02E");
+    vag("A4", "2.0 TFSI CAED", "0AW");
+    for (const m of ["A4", "A4 allroad"]) vag(m, "2.0 TFSI CPMB", "0BK");
+    function tesla(m, y, r, d) {
+      const Y = m === "Model Y",
+        awd = d !== "RWD",
+        perf = d === "Performance",
+        items = [];
+      if (awd)
+        items.push([
+          "gear",
+          "Передній редуктор",
+          "KAF1 V1.2",
+          "3DU",
+          "1,3 л",
+          "Повторна заправка",
+          none,
+          "",
+          "Для 3DU до 2023 року включно також ATF-9 або EDF2. Не змішувати ATF-9 з EDF2.",
+        ]);
+      items.push(
+        [
+          "gear",
+          "Задній редуктор",
+          "KAF1 V1.2",
+          "3DU / 4DU",
+          "2,1 / 2,3 л",
+          "3DU / 4DU відповідно",
+          none,
+          "",
+          "Звірити тип привода. 1646886-02-B або 1646886-04-B. Для 3DU до 2023 року також ATF-9 або EDF2. Якщо залиту рідину не ідентифіковано, застосовувати тільки KAF1 або KAF1 V1.2.",
+        ],
+        [
+          "cool",
+          cool,
+          "Tesla G-48",
+          "Етиленгліколь 50/50",
+          awd ? "16,7 / 18,4 л" : "14,6 / 16,3 л",
+          awd ? "2170 E1 / E3" : "SR LFP60 / 2170 E1",
+          none,
+          "Суха система",
+          (Y
+            ? "Для Structural Pack — " + (awd ? "16,6" : "13,5") + " л. "
+            : "") +
+            "1029320-00-A. Готова суміш, воду не додавати. Перевірити тип батареї.",
+        ],
+        [
+          "brake",
+          brake,
+          "BASF Hydraulan 404",
+          "DOT 4",
+          (Y ? (perf ? 780 : 760) : perf ? 770 : 750) + " мл",
+          fill,
+          "Перевірка стану",
+          "кожні 4 роки",
+          "Замінити за результатом перевірки. 1012041-10-C. За інтенсивного гальмування перевіряти частіше.",
+        ],
+        [
+          "air",
+          ac,
+          "R134a або R1234yf",
+          "За табличкою авто",
+          Y ? "1 020 ± 20 г" : "660 / 1 020 г",
+          Y ? fill : "Без / із тепловим насосом",
+          repair,
+          "",
+          "Допуск ±20 г. Тип холодоагенту визначити за маркуванням.",
+        ],
+        [
+          "air",
+          comp,
+          "RB100EV / ND-11",
+          "За типом компресора",
+          Y ? "256 ± 6 г" : "140–160 / 256 ± 6 г",
+          Y ? fill : "Без / із тепловим насосом",
+          repair,
+          "",
+          "Denso — ND-11. Sanden" +
+            (Y ? "" : " або Hanon") +
+            " — RB100EV. Не змішувати. Врахувати залишок.",
+        ],
+        [
+          "drop",
+          wash,
+          "На основі етанолу",
+          "Зі схваленням Tesla",
+          "—",
+          "За рівнем",
+          "За потреби",
+          "",
+          r === us ? "1973926-00-A" : "1508086-01-A (−30 °C)",
+        ],
+      );
+      add(
+        "Tesla",
+        m,
+        y,
+        r,
+        d + (perf ? " AWD" : ""),
+        items,
+        "Tesla Service Manual · " +
+          m +
+          " " +
+          (Y ? "2020–2024" : "2017–2023") +
+          " · Fluids and Capacities · GUID-E7469E86-090D-4A12-842C-7AAD00446096 · Tesla Owner’s Manual, Maintenance Service Intervals",
+        "Звірити тип батареї, привода, компресора та наявність теплового насоса. Об’єми залежать від обладнання.",
+      );
+    }
+    for (const m of ["Model 3", "Model Y"])
+      for (
+        let y = m === "Model Y" ? 2020 : 2017;
+        y <= (m === "Model Y" ? 2024 : 2023);
+        y++
+      )
+        for (const r of [us, eu])
+          for (const d of ["AWD", "Performance", "RWD"]) {
+            if (
+              (r === eu && y < (m === "Model Y" ? 2021 : 2019)) ||
+              (y === 2017 && d !== "RWD") ||
+              (m === "Model Y" && d === "RWD" && y === 2020)
+            )
+              continue;
+            tesla(m, y, r, d);
+          }
+    const groups = {
+      "Моторна олива": {
+        oil_viscosity: "В’язкість",
+        oil_spec: "Специфікація",
+        oil_volume_with_filter: "З фільтром",
+        oil_volume_no_filter: "Без фільтра",
+        oil_volume_total: "Загальний об’єм",
+      },
+      Трансмісія: {
+        gearbox_oil_spec: "Специфікація",
+        gearbox_oil_volume: "Об’єм",
+      },
+      Охолодження: { coolant_spec: "Тип рідини", coolant_volume: "Об’єм" },
+      "Гальмівна система": {
+        brake_fluid_spec: "Специфікація",
+        brake_fluid_volume: "Об’єм",
+      },
+      Кондиціонер: {
+        ac_refrigerant_type: "Холодоагент",
+        ac_refrigerant_amount: "Маса заправки",
+      },
+      "Регламент ТО": {
+        service_interval_km: "Пробіг",
+        service_interval_months: "Час",
+      },
+    };
+    groups["Підсилювач керма"] = {};
+    groups["Омивач"] = {};
+    for (const [k, label] of Object.entries(extraLabels)) {
+      const section = k.startsWith("oil_")
+        ? 0
+        : k.startsWith("gearbox_")
+          ? 1
+          : k.startsWith("coolant_")
+            ? 2
+            : k.startsWith("brake_")
+              ? 3
+              : k.startsWith("ac_")
+                ? 4
+                : k.startsWith("power_")
+                  ? 6
+                  : k.startsWith("washer_")
+                    ? 7
+                    : 5;
+      Object.values(groups)[section][k] = label;
+    }
+    const words = Object.fromEntries(
+      `двигатель двигун
+двигатели двигуни
+двигателя двигуна
+двигателей двигунів
+дизельный дизельний
+бензиновый бензиновий
+бензиновые бензинові
+дизельные дизельні
+и і
+или або
+с з
+со з
+от від
+кроме крім
+включая включно_з
+страны країни
+стран країн
+европы Європи
+востока Сходу
+ближнего Близького
+ниже нижче
+выше вище
+минус мінус
+масло олива
+масла оливи
+масляного оливного
+моторное моторна
+охлаждения охолодження
+охлаждающая охолоджувальна
+охлаждающей охолоджувальної
+фильтра фільтра
+фильтром фільтром
+фильтр фільтр
+сажевым сажовим
+замена заміна
+замене заміні
+заменой заміною
+замены заміни
+жидкость рідина
+жидкости рідини
+автоматическая автоматична
+механическая механічна
+раздаточная роздавальна
+ступенчатая ступенева
+дифференциал диференціал
+вариатор варіатор
+модели моделі
+все усі
+гибкие гнучкі
+межсервисные міжсервісні
+интервалы інтервали
+график графік
+рынок ринок
+минимальная мінімальна
+максимальная максимальна
+холодного холодного
+пуска запуску
+рестайлинг рестайлінг
+выпуск випуск
+издание видання
+кузов кузов
+месяцы місяці
+мес міс
+тыс тис
+дней днів
+литры літри
+задний задній
+передний передній
+привод привід
+полный повний
+дизель дизель
+полная повна
+слив злив
+сливе зливанні
+радиатора радіатора
+антифриз антифриз
+тормозная гальмівна
+оригинальное оригінальна
+оригинальная оригінальна
+эквивалент еквівалент
+эквивалентное еквівалентна
+оригинальный оригінальний
+трансмиссионное трансмісійна
+только лише
+рекомендуется рекомендовано
+хладагент холодоагент
+хладагента холодоагенту
+смесь суміш
+водой водою
+этиленгликоль етиленгліколь
+основе основі
+сроком строком
+службы служби
+длительным тривалим
+фиксированные фіксовані
+обычные звичайні
+условия умови
+тяжелые важкі
+тяжёлые важкі
+эксплуатации експлуатації
+кондиционером кондиціонером
+кондиционера кондиціонера
+коробки коробки
+охлаждающую охолоджувальну
+класс клас
+требования вимоги
+автомобили автомобілі
+автомобиля автомобіля
+автомобилей автомобілів
+года року
+год рік
+годы роки
+модельного модельного
+переднего переднього
+заднего заднього
+моста моста
+регламент регламент
+проверка перевірка
+уровня рівня
+заполнении заповненні
+температуре температурі
+воздуха повітря
+окружающей навколишньої
+среды середи
+этиленгликоля етиленгліколю
+воды води
+антифриза антифризу
+трансмиссия трансмісія
+если якщо
+отопителем обігрівачем
+отопителя обігрівача
+системой системою
+заводская заводська
+европейский європейський
+замерзания замерзання
+сцепления зчеплення
+климатом кліматом
+органических органічних
+регионы регіони
+региона регіону
+качества якості
+оборудовано обладнано
+месяцев місяців
+объём об’єм
+объем об’єм
+алюминиевого алюмінієвого
+европейские європейські
+вариант варіант
+дистиллированной дистильованої
+высококачественная високоякісна
+класса класу
+группа група
+этиленгликолевая етиленгліколева
+полностью повністю
+международный міжнародний
+последняя остання
+вязкость в’язкість
+холодным холодним
+раздаточной роздавальної
+подогревателем підігрівачем
+гидропривода гідропривода
+температуры температури
+управления керування
+питьевой питної
+климат клімат
+около близько
+при за
+турбонаддувом турбонаддувом
+турбонаддува турбонаддуву
+каждые кожні
+каждых кожних
+каждый кожний
+первая перша
+первый перший
+после після
+затем потім
+далее далі
+лет років
+год рік
+года роки
+месяца місяці
+мес міс
+раз раз
+проверка перевірка
+проверки перевірки
+проверять перевіряти
+осмотр огляд
+уровня рівня
+уровень рівень
+состояния стану
+состояние стан
+фильтра фільтра
+фильтров фільтрів
+фильтры фільтри
+масляного оливного
+масляный оливний
+воздушного повітряного
+салонного салонного
+свечей свічок
+зажигания запалювання
+диагностика діагностика
+комплексная комплексна
+масла оливи
+масел олив
+жидкости рідини
+жидкость рідина
+тормозной гальмівної
+охлаждающей охолоджувальної
+охлаждающая охолоджувальна
+системы системи
+охлаждения охолодження
+замены заміни
+заменить замінити
+заменять замінювати
+слив зливання
+промывка промивання
+привода приводу
+ремней ременів
+ремня ременя
+роликами роликами
+всех усіх
+тяжёлых важких
+тяжелых важких
+условиях умовах
+эксплуатации експлуатації
+срок строк
+службы служби
+весь увесь
+через через
+чаще частіше
+реже рідше
+указано зазначено
+предусмотрена передбачена
+установлен встановлений
+бачок бачок
+под під
+капотом капотом
+слева ліворуч
+справа праворуч
+рулевого кермового
+карбоксилатный карбоксилатний
+фосфатный фосфатний
+лобридный лобридний
+антифриз антифриз
+подвески підвіски
+работы роботи
+топливного паливного
+двс ДВЗ
+ходовой ходової
+тормозов гальм
+жидкостей рідин
+части частини
+уровней рівнів
+приводных приводних
+раньше раніше
+что що
+трансмиссии трансмісії
+узлов вузлів
+наступит настане
+ступенчатый ступеневий
+ступенчатая ступенева
+инспекция інспекція
+регламентные регламентні
+агрегатов агрегатів
+воздушный повітряний
+салонный салонний
+инспекционный інспекційний
+указан зазначено
+одноступенчатый одноступеневий
+свечи свічки
+сцеплениями зчепленнями
+роботизированная роботизована
+батареи батареї
+сцеплением зчепленням
+двумя двома
+шприцевание шприцювання
+ротация ротація
+очистка очищення
+колес коліс
+технических технічних
+двойным подвійним
+дополнительные додаткові
+электропривода електропривода
+топливный паливний
+двигателе двигуні
+смазка мащення
+перестановка переставляння
+подтверждены підтверджені
+ступеней ступенів
+приводного приводного
+валов валів
+сервис сервіс
+мокрыми мокрими
+оборудования обладнання
+интервал інтервал
+тормозных гальмівних
+редукторе редукторі
+навесного навісного
+мокрым мокрим
+комплексный комплексний
+наличии наявності
+техжидкостей технічних_рідин
+навесных навісних
+проверок перевірок
+карданных карданних
+плановые планові
+гибридной гібридної
+коробке коробці
+заводской заводський
+дроссельной дросельної
+заслонки заслінки
+топливной паливної
+вентиляции вентиляції
+трансмиссионного трансмісійної
+трансмиссионных трансмісійних
+условий умов
+версии версії
+руководству посібником
+заправочный заправний
+обслуживание обслуговування
+пробегу пробігом
+выхлопной вихлопної
+роликов роликів
+герметичности герметичності
+заднем задньому
+дифференциалах диференціалах
+микрофильтра мікрофільтра
+установки встановлення
+допускается допускається
+справочный довідковий
+рабочей робочої
+контуров контурів
+электропривод електропривід
+иридиевых іридієвих
+приводов приводів
+большое велике
+гибридный гібридний
+дифференциале диференціалі
+сливной зливної
+мостов мостів
+состоянию станом
+электронных електронних
+дифференциала диференціала
+обычных звичайних
+сервисные сервісні
+элементов елементів
+силикатов силікатів
+регламентный регламентний
+ранее раніше
+достижении досягненні
+актуальной актуальної
+ёмкость місткість
+передач передач
+полная повна
+механической механічної
+заправка заправлення
+рекомендуется рекомендовано
+компьютерная комп’ютерна
+высоковольтной високовольтної
+батарея батарея
+ступеней ступенів
+объём об’єм
+работ робіт
+включает охоплює
+регламентом регламентом
+интервала інтервалу
+пробега пробігу
+периодичность періодичність
+производителем виробником
+гидроусилителя гідропідсилювача
+производителя виробника
+производитель виробник
+уточнить уточнити
+согласно згідно_з
+зависимости залежності
+только лише
+стандартный стандартний
+производить виконувати
+сухая суха
+обычные звичайні
+компрессора компресора
+замене заміні
+новый новий
+фильтром фільтром
+кондиционера кондиціонера
+рабочая робоча
+досягненні досягненні
+тормозные гальмівні
+основе основі
+объема об’єму
+завода заводу
+вариаторе варіаторі
+заменой заміною
+электрический електричний
+сухой сухий
+переднего переднього
+заднего заднього
+изготовителя виробника
+сцепления зчеплення
+тяжёлые важкі
+условия умови
+раздатки роздавальної_коробки
+передний передній
+задний задній
+рекомендации рекомендації
+заливки заправлення
+редукторов редукторів
+последующие подальші
+приводом приводом
+допуск допуск
+частичная часткова
+вариатор варіатор
+комплектации комплектації
+масляных оливних
+руля керма
+ремень ремінь
+приводной приводний
+компьютерная комп’ютерна
+указана зазначена
+зависит залежить
+значение значення
+первой першої
+приводних приводних`
+        .split("\n")
+        .map((s) => s.replaceAll("_", " ").split(/ (.*)/)),
+    );
+    function uk(s) {
+      return s
+        .replace(/[А-Яа-яЁё]+/g, (w) =>
+          w === "С" ? "С" : words[w.toLowerCase()] || w,
+        )
+        .replaceAll("моторного оливи", "моторної оливи")
+        .replaceAll("по станом", "за станом")
+        .replaceAll("по пробігом", "за пробігом")
+        .replaceAll("за наявності", "за наявності")
+        .replaceAll("навколишньої середи", "довкілля")
+        .replaceAll("-now", "–дотепер");
+    }
+    function norm(s) {
+      return s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9а-яіїєґ]/g, "");
+    }
+    function years(t) {
+      const a = t.match(
+        /(?:19[5-9]\d|20[0-3]\d)(?:\s*[-–—]\s*(?:19\d\d|20\d\d))?/,
+      );
+      if (!a) return [];
+      const [start, end] = a[0].split(/\s*[-–—]\s*/).map(Number);
+      return Array.from(
+        { length: end > start && end - start < 45 ? end - start + 1 : 1 },
+        (_, i) => String(start + i),
+      );
+    }
+    // Subaru export VIN positions 4–9, Legacy BE. Match a model family, never a serial number.
+    function legacyVIN(z) {
+      const match = z.match(/^JF1BE5L(R5|J[34])([XY123])G[0-9]{6}$/);
+      if (!match) return null;
+      return {
+        box: match[1] === "R5" ? "4AT" : "5MT",
+        year: { X: 1999, Y: 2000, 1: 2001, 2: 2002, 3: 2003 }[match[2]],
+      };
+    }
+    goods.push(
+      "Motul DEXRON III · арт. 105776",
+      "Motul Gear 300 75W-90 · API GL-5 · арт. 105777",
+    );
+    for (const box of ["4AT", "5MT"]) {
+      const at = box === "4AT";
+      const transmission = at ? "4-ступенева АКПП" : "5-ступенева МКПП";
+      const period = "Див. регламент";
+      const items = [
+        [
+          "oil",
+          oil,
+          "SAE 5W-30",
+          "API SL · ACEA A1, A2 або A3",
+          "≈ 4,0 л",
+          "Орієнтовно",
+          "12 500 км¹",
+          "Строк уточнити",
+          "Для атмосферного 2.0. Обидва каталоги дають 4,0 л. Перевірити щупом. ¹ Oils-Finder вказує 6 місяців, Cararac — 12. Для Європи в посібнику 2003 року — 15 000 км або 12 місяців. Звірити з книжкою цього авто.",
+        ],
+        ...(at
+          ? [
+              [
+                "gear",
+                "Рідина АКПП",
+                "DEXRON III",
+                "4AT · окремо від редуктора",
+                "Уточнити",
+                "За кодом АКПП",
+                period,
+                "Заміна ATF",
+                "Cararac дає 7,9 л, Oils-Finder — 8,4–9,6 л. Об’єм часткової заміни не підтверджено. Звірити індекс коробки на заводській табличці.",
+                [7],
+              ],
+              [
+                "axle",
+                "Передній диференціал",
+                "API GL-5",
+                "Окрема від ATF олива",
+                "≈ 1,2 л",
+                "За рівнем",
+                period,
+                "",
+                "Для 4AT окремий картер. Oils-Finder наводить 80W-90. Звірити в’язкість за температурною діаграмою саме цієї коробки.",
+              ],
+            ]
+          : [
+              [
+                "gear",
+                "МКПП і передній диференціал",
+                "SAE 75W-90",
+                "API GL-5",
+                "≈ 3,5 л",
+                "Звірити тип МКПП",
+                period,
+                "",
+                "Спільний картер. Перевірити наявність понижувальної передачі та місткість за кодом коробки.",
+                [8],
+              ],
+            ]),
+        [
+          "axle",
+          "Задній диференціал",
+          "SAE 75W-90",
+          "API GL-5",
+          "≈ 0,8 л",
+          "За рівнем",
+          period,
+          "",
+          "Звірити тип диференціала, зокрема наявність LSD.",
+          [8],
+        ],
+        [
+          "cool",
+          cool,
+          "Subaru Coolant",
+          "Уточнити склад і концентрацію",
+          "Уточнити",
+          "Різні дані",
+          period,
+          "",
+          "Cararac — 6,0 л, Oils-Finder — 6,8–7,0 л. Європейський посібник 2003 року для " +
+            box +
+            " — " +
+            (at ? "6,7" : "6,8") +
+            " л. Перевірити виконання системи охолодження.",
+        ],
+        [
+          "drop",
+          "Гідропідсилювач керма",
+          "DEXRON III",
+          "ГУР",
+          "≈ 0,7 л",
+          "Орієнтовно",
+          none,
+          "Контроль рівня",
+          "За Oils-Finder. Перевірити маркування бачка й відсутність витоків.",
+          [7],
+        ],
+        [
+          "brake",
+          at ? brake : "Гальма та зчеплення",
+          "FMVSS 116 DOT 4",
+          "Звірити кришку бачка",
+          "—",
+          "За процедурою",
+          "2 роки¹",
+          "Уточнити обмеження пробігу",
+          "¹ За Oils-Finder. Пізніший посібник Subaru вказує DOT 3, альтернативно DOT 4. Не змішувати різні рідини.",
+          [4],
+        ],
+        [
+          "air",
+          ac,
+          "R134a",
+          "Ліве кермо",
+          "За табличкою",
+          "Перехід 1999/2000",
+          repair,
+          "",
+          "MAHLE для лівого керма наводить 550–650 г для 01/1997–1999 та 600–700 г для 2000–2003. Кількість визначати виключно за табличкою системи.",
+        ],
+        [
+          "air",
+          comp,
+          "PAG",
+          "Звірити компресор",
+          "—",
+          "Маса не зазначена",
+          repair,
+          "",
+          "MAHLE вказує PAG ISO 100 серед альтернатив. Перевірити код компресора та кількість оливи за процедурою ремонту.",
+        ],
+      ];
+      cars.push({
+        b: "Subaru",
+        m: "Legacy",
+        y: "1999–2003",
+        ys: years("1999–2003"),
+        v:
+          "III · BE5 · 2.0 SOHC · EJ201 · 92 кВт · " +
+          box +
+          " · " +
+          transmission +
+          " · AWD · седан · ліве кермо",
+        r: eu,
+        items,
+        box,
+        kind: "legacy",
+        badge: "Довідкові дані · BE5",
+        notice:
+          "Звірте код EJ201 і коробку з табличкою, а ринок — з документами. Точного заводського регламенту для всіх років BE5 немає. Для трансмісії та антифризу каталоги вказують 50 000 км / 24 міс. Посібник Subaru для Європи 2003 року вказує відповідно 60 000 км / 48 міс. і 30 000 км / 24 міс. Не переносіть цей графік на інший рік без перевірки.",
+        source:
+          "Subaru Deutschland · Legacy MJ1999, технічні дані. Subaru Legacy Service Manual G2300GE1, 2003 · ID, RM, PM (для порівняння). Magneti Marelli · Legacy III 2.0 AWD BE5, 04/1999–08/2003. Oils-Finder · subarulegacy98. Cararac · Legacy 2.0 4WD 1998–2004. MAHLE · Refrigerant and oil filling quantities, с. 139. Матеріали — EXIST.UA.",
+      });
+    }
+    for (const [b, m, start, end, v, source, market, ids] of variants)
+      historic.push([
+        b,
+        m,
+        start,
+        end,
+        v,
+        ids.map((i) => fluidRows[i]),
+        source,
+        "cc",
+        market,
+      ]);
+    for (const [b, m, start, end, v, rows, source, kind, market] of historic) {
+      const climate = kind === "ac",
+        cc = kind === "cc";
+      const badge =
+        kind === "xado"
+          ? "Підбір XADO · 2012"
+          : kind === "hella"
+            ? "Лише охолодження · HELLA"
+            : kind === "aral"
+              ? "Довідкові дані · Aral"
+              : kind === "other"
+                ? "Незалежний довідник"
+                : kind === "manual"
+                  ? "Документація виробника"
+                  : climate
+                    ? "Лише кондиціонер · MAHLE"
+                    : cc
+                      ? "Довідкові дані · Cararac"
+                      : "Довідкові дані · Oils-Finder";
+      const items = rows.map(([k, n, s, q, i]) => [
+        k,
+        esc(n),
+        esc(s),
+        "",
+        esc(q),
+        "",
+        esc(i),
+        "",
+        kind === "manual"
+          ? "За сервісною документацією виробника. Звірте коди комплектації та фактичний рівень за процедурою виробника."
+          : k === "brake" && /^DOT[ -][34]$/.test(s)
+            ? "Приклад за класом DOT. Перевірте вимоги до низькотемпературної в’язкості та додаткові допуски."
+            : climate
+              ? "Перед заправкою звірити табличку системи й модель компресора. Об’єм оливи вказано для системи, не для доливання."
+              : "Звірте код агрегату й умови заміни з посібником. Якщо спосіб заправки не вказано, не використовуйте повну місткість як об’єм заміни.",
+        k === "brake" &&
+        n === "Гальмівна рідина" &&
+        /^DOT[ -][34]( · Delco Supreme 11)?$/.test(s)
+          ? [4]
+          : [],
+        rowLink(kind, source, k),
+      ]);
+      const y = start === end ? String(start) : start + "–" + end;
+      cars.push({
+        b,
+        m,
+        y,
+        ys: years(y),
+        r: market || unk,
+        v,
+        kind,
+        badge,
+        items,
+        source:
+          kind === "xado"
+            ? "XADO Chemical Group · довідник для легкових автомобілів · березень 2012 · PDF с. " +
+              source +
+              " · xadoshop.ro/wp-content/uploads/2024/02/Catalog-uleiuri-autoturisme-XADO-pana-in-20121.pdf"
+            : kind === "hella"
+              ? "HELLA · Filling quantities 2013/14 · PDF с. " +
+                source +
+                " · iam-net.eu/images/IAM-NET_Download/Hella/ec-fuellmengenhandbuch.pdf"
+              : kind === "aral"
+                ? "Aral · Ölwegweiser Pkw 2016 · PDF с. " +
+                  source +
+                  " · fip.de/fileadmin/user_data/downloads/broschuere/170910_Aral_Oelwegweiser_PKW_DE-EN.PDF"
+                : ["other", "manual"].includes(kind)
+                  ? source
+                  : climate
+                    ? "MAHLE · Refrigerant and oil filling quantities. Cars, vans & trucks · с. " +
+                      source +
+                      " · aircotechniek-production.s3.eu-central-1.amazonaws.com/documents/handbuch-fuellmengen.pdf"
+                    : cc
+                      ? "Cararac · " +
+                        source +
+                        " · розділи engine_oil, gear_oil, brake_oil та coolant · cararac.com"
+                      : "Oils-Finder · oils-finder.com/index.php?model_code=" +
+                        source,
+        notice:
+          kind === "xado"
+            ? "Архівний підбір постачальника станом на березень 2012 року. 2012 — межа видання. Наведені назви продуктів не підтверджують заводського допуску або наявності в Україні. Звірте код двигуна, тип коробки й актуальні специфікації. Місткість вузла може перевищувати об’єм заміни."
+            : kind === "manual"
+              ? "Дані для вказаного видання й комплектації. Перед роботою звірте код агрегату, ринок та умови обслуговування."
+              : kind === "hella"
+                ? "Довідник HELLA наводить загальну місткість. Тип антифризу й об’єм під час заміни перевірте за кодом двигуна."
+                : (new Set(rows.map((x) => x[1])).size < rows.length
+                    ? "Для одного вузла є кілька варіантів. Не підсумовуйте дані. Визначте виконання агрегату за документацією. "
+                    : "") +
+                  (climate
+                    ? "Ця картка містить лише дані кондиціонера. Перевірте дату виготовлення, маркування холодоагенту та компресор."
+                    : "Дані незалежного каталогу. Діапазон років охоплює покоління. Двигуни та агрегати можуть відрізнятися. Звірте ринок, код агрегату й заводські допуски. В’язкість без допуску або колір рідини не підтверджують сумісності. Об’єм фільтра не додавайте автоматично до вказаної кількості оливи. Інтервали та об’єми залежать від версії."),
+      });
+    }
+
+    for (const [b, m, t, id, records, general] of docs) {
+      const ys = general ? [] : years(t);
+      cars.push({
+        b,
+        m,
+        y: ys.length
+          ? ys[0] + (ys.length > 1 ? "–" + ys.at(-1) : "")
+          : "Без року",
+        ys,
+        r: unk,
+        general,
+        v: general
+          ? /^Регламент/.test(t)
+            ? "Інтервали та операції ТО"
+            : /^Жидкости/.test(t)
+              ? "Рідини та місткості"
+              : uk(t)
+          : uk(t) || "Посібник без дати",
+        records,
+        id,
+        source:
+          "CarDir · " +
+          b +
+          " " +
+          m +
+          " · " +
+          t +
+          " · cardir.ru/istochnik/" +
+          id +
+          "/ · CC BY 4.0." +
+          (general ? "" : " Номери сторінок наведено в таблиці.") +
+          (docLinks[id] ? " Адреса з каталогу · " + docLinks[id] : ""),
+      });
+    }
+    const collator = new Intl.Collator("uk", { numeric: true });
+    const unique = (a) =>
+      Array.from(new Set(a)).sort((a, b) => collator.compare(a, b));
+    oemCards(new Set(cars.map((c) => c.b + "|" + (c.b === "Toyota" && c.m === "Hi-Lux" ? "Hilux" : c.b === "Citroen" && c.m === "Zx" ? "ZX" : c.m))));
+    for (const [i, c] of cars.entries()) {
+      if (c.b === "Toyota" && c.m === "Hi-Lux") c.m = "Hilux";
+      if (c.b === "Citroen" && c.m === "Zx") c.m = "ZX";
+      c.i = i;
+      c.ys ??= [c.y];
+      c.key = norm(
+        [
+          c.b,
+          c.m,
+          c.v,
+          c.r,
+          c.ys.join(" "),
+          {
+            Daewoo: "деу деу даеву део",
+            ЗАЗ: "zaz",
+            Lada: "ваз vaz лада",
+            Chevrolet: "шевроле",
+            Toyota: "тойота",
+            Volkswagen: "фольксваген",
+            Renault: "рено",
+            Audi: "ауді ауди",
+            Nissan: "ніссан нісан ниссан",
+            BMW: "бмв",
+            Hyundai: "хюндай хендай",
+            Kia: "кіа киа",
+            Ford: "форд",
+            Honda: "хонда",
+            Opel: "опель",
+            Mitsubishi: "міцубісі митсубиси",
+            "Mercedes-Benz": "мерседес",
+          }[c.b] || "",
+          {
+            Таврія: "tavria таврия",
+            Славута: "slavuta",
+            Forza: "форза",
+            Lanos: "ланос",
+            Matiz: "матіз матиз",
+            Nexia: "нексія нексия",
+            Sens: "сенс",
+            Octavia: "октавія октавия",
+            Fabia: "фабія фабия",
+            Focus: "фокус",
+            Astra: "астра",
+            Logan: "логан",
+            Duster: "дастер",
+            Megane: "меган",
+            Golf: "гольф",
+            Passat: "пасат пассат",
+            Corolla: "королла",
+            Camry: "камрі камри",
+            Civic: "сівік цивик",
+            Polo: "поло",
+            Touareg: "туарег",
+            Tiguan: "тігуан тигуан",
+          }[c.m] || "",
+          c.b === "Subaru"
+            ? "субару " + (c.m === "Legacy" ? "легасі легасі легаси" : "")
+            : "",
+          c.kind === "ref" ? c.items.map((x) => x[1]).join(" ") : "",
+          c.b === "Volkswagen"
+            ? "vw фольксваген"
+            : c.b === "Skoda"
+              ? "шкода"
+              : c.b === "Mazda"
+                ? "мазда"
+                : c.b === "Tesla"
+                  ? "тесла"
+                  : "",
+        ].join(" "),
+      );
+    }
+    const modal = $("#modal"),
+      content = $("#content"),
+      main = $("#main"),
+      quick = $("#quick");
+    let chosenYear = "",
+      originalText = false,
+      current = cars[0],
+      vin = "",
+      example = true,
+      category = "Усі",
+      term = "";
+    function openDialog(title, html) {
+      $("#title").textContent = title;
+      content.innerHTML = html;
+      if (!modal.open) modal.showModal();
+    }
+    $(".close").onclick = () => modal.close();
+    modal.addEventListener("close", () => (quick.value = ""));
+    const countModels = new Set(cars.map((c) => c.b + "|" + c.m)).size;
+    const countMakes = new Set(cars.map((c) => c.b)).size;
+    const labels = [
+      "Олива",
+      "КПП",
+      "Охолодження",
+      "Гальма",
+      "Клімат",
+      "ТО",
+      "Кермо",
+      "Омивач",
+      "Редуктори й роздатка",
+    ];
+    function coverage(c) {
+      if (c.kind) {
+        const icons = new Set(
+          c.items.map((r) => (r[0] === "axle" ? "gear" : r[0])),
+        );
+        return ["oil", "gear", "cool", "brake", "air", null, "steer", "wash"]
+          .flatMap((x, i) => (icons.has(x) ? [i] : []))
+          .concat(
+            c.items.some((x) =>
+              /км|міс|роки|років|миль|мотогод|індикатор/.test(x[6]),
+            )
+              ? [5]
+              : [],
+          );
+      }
+      if (c.items)
+        return c.b === "Tesla"
+          ? [1, 2, 3, 4, 5]
+          : c.b === "Mazda"
+            ? [0, 1, 2, 3, 5]
+            : [0, 1, 2, 3, 4, 5];
+      return Object.values(groups).flatMap((keys, i) =>
+        c.records.some(
+          ([k]) => k in keys || (i === 5 && k.includes("interval")),
+        )
+          ? [i]
+          : [],
+      );
+    }
+    const siblings = new Map();
+    for (const c of cars) {
+      c.cover = coverage(c);
+      if (c.items?.some((x) => x[1] === wash) && !c.cover.includes(7))
+        c.cover.push(7);
+      if (hasDrive(c)) c.cover.push(8);
+      if (c.records) c.key += norm(c.records.map((r) => r[1]).join(" "));
+      const key = c.b + "|" + c.m;
+      if (!siblings.has(key)) siblings.set(key, []);
+      siblings.get(key).push(c);
+    }
+    function indexList() {
+      return unique(cars.map((c) => c.b))
+        .map((b) => {
+          const a = cars.filter((c) => c.b === b),
+            n = new Set(a.map((c) => c.m)).size;
+          return (
+            '<button class="result brand"><span>' +
+            esc(b) +
+            " · " +
+            n +
+            "<small>" +
+            labels
+              .filter((_, i) => a.some((c) => c.cover.includes(i)))
+              .join(" · ") +
+            "</small></span>" +
+            icon("right") +
+            "</button>"
+          );
+        })
+        .join("");
+    }
+    const counts =
+      countMakes +
+      " марок · " +
+      countModels +
+      " моделей · " +
+      cars.length.toLocaleString("uk") +
+      " карток";
+    const credits =
+      "<p>Дані CarDir, зріз 12–14.12.2026 · cardir.ru/dannye/ · CC BY 4.0 · creativecommons.org/licenses/by/4.0/. Відібрано рідини та ТО, згруповано записи, частково перекладено терміни. Рік видання не завжди збігається з модельним роком. Умови й назви можуть містити фрагменти мовою джерела.</p><p>Підказки за VIN — агреговані відкриті дані МВС України за 2022–2026 рр. · data.gov.ua/dataset/06779371-308f-42d7-895e-5a39833375f0 · Creative Commons Attribution. За першими 8 знаками та 10-м знаком показуємо найчастіший збіг, якщо його частка серед врахованих записів не менша за 90 %. Без збігу за роком показуємо спільну модель для відомих шаблонів за першими 8 знаками або марку за першими трьома. Це статистична підказка, а не заводське декодування. Ринок постачання й комплектацію потрібно підтвердити.</p>";
+    $("#about").onclick = () =>
+      openDialog(
+        "Про базу",
+        `<div class="sources"><h3>${counts}</h3><div class="btns"><button class="btn dark" id="report">Звіт про прогалини</button><button class="btn dark" id="audit">Покриття за моделями</button></div><p>Працює без інтернету. VIN не передається й не зберігається після закриття сторінки. У базі ${Object.keys(vinIndex).length.toLocaleString("uk")} шаблонів VIN. Пошук також працює за маркою та моделлю.</p><p>Карти за документами виробників містять дані для конкретних версій Mazda, Tesla, Volkswagen, Audi, Chevrolet, GMC, Daewoo і Cadillac. Підбір XADO походить із довідника 2012 року і відображає асортимент на дату видання. Довідки без року відкриваються через «Усі картки моделі». Для старших авто додано технічні дані Cararac, HELLA, Aral та Oils-Finder, а також окремі карти кондиціонерів MAHLE. Ці джерела не є заводським регламентом. Позначення покоління охоплює декілька років. Пошук за роком охоплює покоління, а не гарантує наявність конкретного двигуна в цьому році. Рік виготовлення може відрізнятись від модельного. Для Subaru Legacy BE5 підказка використовує структуру VIN експортної версії. Повнота залежить від видання. Якщо ринок невідомий, перевірте відповідність документа автомобілю перед роботою.</p>${credits}<h3>Марки та кількість моделей</h3><p>Показано розділи, доступні хоча б для однієї моделі марки. Виберіть марку, щоб побачити видання.</p>${indexList()}</div>`,
+      );
+    content.addEventListener("click", (e) => {
+      if (e.target.closest("#report")) {
+        openReport();
+        return;
+      }
+      if (e.target.closest("#audit")) {
+        openCoverage();
+        return;
+      }
+      const el = e.target.closest(".brand");
+      if (!el) return;
+      const b = el.querySelector("span").firstChild.textContent.split(" · ")[0];
+      picker();
+      $("#s0").value = b;
+      $("#s0").onchange();
+    });
+    function openCoverage() {
+      openDialog(
+        "Покриття за моделями",
+        '<input type="search" id="auditq" class="field" placeholder="Марка або модель" aria-label="Марка або модель"><p class="note">Позначка означає, що для певної версії моделі є хоча б один параметр системи. Роки, ринки та агрегати можуть відрізнятися. Натисніть назву, щоб відкрити всі картки.</p><div id="overview"></div><div id="matrix"></div>',
+      );
+      const q = $("#auditq"),
+        matrix = $("#matrix");
+      const list = [...siblings]
+        .sort((a, b) => collator.compare(a[0], b[0]))
+        .map(([key, set]) => ({
+          title: key.replace("|", " "),
+          val: norm(key),
+          id: set[0].i,
+          sys: new Set(set.flatMap((c) => c.cover)),
+          num: set.length,
+          sources: new Set(set.map(sourceType)),
+        }));
+      const draw = () => {
+        const terms = q.value.split(/\s+/).map(norm);
+        const shown = list.filter((x) => terms.every((t) => x.val.includes(t)));
+        $("#overview").innerHTML = "<b>Моделей · " + shown.length + "</b>";
+        matrix.innerHTML =
+          '<table class="audit"><thead><tr><th>Модель · картки</th>' +
+          ["Олива", "КПП", "Охол.", "Гальма", "Клімат", "ТО", "Кермо", "Омив.", "Редукт."]
+            .map(
+              (l, i) =>
+                '<th title="' +
+                labels[i] +
+                '">' +
+                l +
+                "<br>" +
+                shown.filter((x) => x.sys.has(i)).length +
+                "</th>",
+            )
+            .join("") +
+          "</tr></thead><tbody>" +
+          shown
+            .map(
+              (x) =>
+                '<tr><td><button class="auditpick" data-id="' +
+                x.id +
+                '">' +
+                esc(x.title) +
+                " · " +
+                x.num +
+                "</button><small>" +
+                [...x.sources]
+                  .map(
+                    (k) =>
+                      ({
+                        factory: "Виробник",
+                        docs: "Витяги",
+                        notes: "За моделлю",
+                        cc: "Cararac",
+                        xado: "XADO",
+                        hella: "HELLA",
+                        ac: "MAHLE",
+                        ref: "Oils-Finder",
+                        aral: "Aral",
+                        other: "Інші",
+                        oem: "Документи виробника",
+                      })[k],
+                  )
+                  .join(" · ") +
+                "</small></td>" +
+                labels
+                  .map((l, i) =>
+                    x.sys.has(i)
+                      ? '<td class="has" aria-label="' + l + ' · є">✓</td>'
+                      : '<td aria-label="' + l + ' · немає даних">—</td>',
+                  )
+                  .join("") +
+                "</tr>",
+            )
+            .join("") +
+          "</tbody></table>";
+        matrix.scrollTop = 0;
+      };
+      q.oninput = draw;
+      matrix.onclick = (e) => {
+        const el = e.target.closest(".auditpick");
+        if (!el) return;
+        const c = cars[el.dataset.id];
+        picker();
+        $("#s0").value = c.b;
+        $("#s0").onchange();
+        $("#s1").value = c.m;
+        $("#s1").onchange();
+      };
+      draw();
+      q.focus();
+    }
+    function sourceType(c) {
+      if (c.records) return c.general ? "notes" : "docs";
+      if (!c.kind || c.kind === "manual") return "factory";
+      return c.kind === "legacy" ? "other" : c.kind;
+    }
+    function picker(text = "") {
+      openDialog(
+        "Підбір автомобіля",
+        '<input class="field" type="search" id="query" placeholder="Наприклад, Passat 2015 або 17 знаків VIN" aria-label="Пошук у базі" autocomplete="off" spellcheck="false"><div class="filters">' +
+          ["Марка", "Модель", "Рік / видання", "Ринок"]
+            .map(
+              (n, i) =>
+                "<label>" + n + '<select id="s' + i + '"></select></label>',
+            )
+            .join("") +
+          '<label>Система<select id="system"><option value="">Усі</option>' +
+          labels
+            .map((n, i) => '<option value="' + i + '">' + n + "</option>")
+            .join("") +
+          '</select></label><label>Джерело<select id="origin"><option value="">Усі</option><option value="factory">Виробник</option><option value="docs">Витяги</option><option value="notes">За моделлю</option><option value="cc">Cararac</option><option value="xado">XADO</option><option value="hella">HELLA</option><option value="ac">MAHLE</option><option value="ref">Oils-Finder</option><option value="aral">Aral</option><option value="other">Інші</option></select></label></div><div id="hint" aria-live="polite"></div><div class="results"></div>',
+      );
+      const q = $("#query"),
+        sel = [0, 1, 2, 3].map((i) => $("#s" + i)),
+        results = $(".results");
+      q.value = text;
+      let candidates = [],
+        code = "",
+        want = "",
+        vinYears = [],
+        limit = 60;
+      function display() {
+        results.innerHTML =
+          candidates
+            .slice(0, limit)
+            .map(
+              (c) =>
+                '<button class="result" data-i="' +
+                c.i +
+                '"><span>' +
+                esc(c.b + " " + c.m + " · " + c.y) +
+                "<small>" +
+                esc(
+                  (c.records
+                    ? (c.general ? "За моделлю №" : "Витяг №") +
+                      c.id +
+                      " · " +
+                      c.records.length +
+                      " зап."
+                    : c.badge || c.r) +
+                    " · " +
+                    c.v,
+                ) +
+                (c.cover.length
+                  ? '<small style="color:#006c68">' +
+                    c.cover.map((i) => labels[i]).join(" · ") +
+                    "</small>"
+                  : "") +
+                "</small></span>" +
+                icon("right") +
+                "</button>",
+            )
+            .join("") +
+          (limit < candidates.length
+            ? '<button id="more" class="btn">Показати ще</button>'
+            : "");
+        if ($("#more"))
+          $("#more").onclick = () => {
+            limit += 60;
+            display();
+          };
+      }
+      function update() {
+        const [wanted, raw] = splitUnit(q.value.trim()),
+          z = raw.replace(/[\s-]/g, "").toUpperCase(),
+          isVIN =
+            (!/\s(?:19|20)\d{2}$/.test(raw) &&
+              /^[A-Z0-9]{15,19}$/.test(z) &&
+              /\d{5}$/.test(z)) ||
+            (/^[A-Z0-9]{17}$/.test(z) && !raw.includes(" "));
+        want = wanted;
+        let a = cars,
+          tip = "",
+          error = false;
+        code = "";
+        if (isVIN) {
+          if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(z) || /^(.)\1{16}$/.test(z)) {
+            tip = "VIN має містити 17 знаків без I, O та Q.";
+            a = [];
+            error = true;
+          } else {
+            const decoded = legacyVIN(z);
+            const match = decoded
+                ? "Subaru|Legacy|" + decoded.year
+                : vinIndex[z.slice(0, 8) + z[9]] || prefixes.get(z.slice(0, 8)),
+              [b, m, y0] = match ? match.split("|") : [wmi[z.slice(0, 3)]],
+              y1 = y0 ? 0 : vinYear(z),
+              y = y0 || (y1 ? String(y1) : undefined);
+            vinYears = y1 ? [String(y1), String(y1 - 1)] : y0 ? [y0] : [];
+            if (!b) {
+              tip =
+                "Шаблон VIN відсутній. Очистьте пошук і виберіть авто вручну.";
+              a = [];
+              error = true;
+            } else {
+              code = z;
+              a = cars.filter((c) => c.b === b);
+              const exact = m
+                  ? a.filter(
+                      (c) =>
+                        (norm(c.m) === norm(m) ||
+                          (c.m.length >= 3 &&
+                            norm(m).startsWith(norm(c.m)) &&
+                            /[0-9 ]/.test(m[c.m.length] || ""))) &&
+                        (c.ys.includes(y) || (y1 && c.ys.includes(String(y1 - 1)))),
+                    )
+                  : [],
+                same = m
+                  ? a.filter(
+                      (c) =>
+                        norm(c.m) === norm(m) ||
+                        (c.m.length >= 3 &&
+                          norm(m).startsWith(norm(c.m)) &&
+                          /[0-9 ]/.test(m[c.m.length] || "")),
+                    )
+                  : [];
+              tip =
+                "Ймовірно " +
+                [b, m, y].filter(Boolean).join(" ") +
+                ". " +
+                (y1 ? "10-й знак VIN — " + z[9] + ": модельний рік " + y1 + ", випуск можливий у " + (y1 - 1) + " році. " : "") +
+                (!y && same.length
+                  ? "Збіг лише за першими 8 знаками. Уточніть рік, ринок і комплектацію."
+                  : exact.length
+                    ? "Звірте рік видання, ринок і комплектацію."
+                    : same.length
+                      ? "Збігу за роком немає. Нижче інші видання моделі."
+                      : m
+                        ? "Моделі в базі немає. Нижче інші авто марки."
+                        : "Визначено лише марку. Уточніть модель, рік і ринок.");
+              if (decoded) {
+                a = exact.filter((c) => c.box === decoded.box);
+                tip =
+                  "Subaru Legacy BE5 · 2.0 SOHC · " +
+                  decoded.box +
+                  " · AWD · ліве кермо. Код " +
+                  z[9] +
+                  " відповідає " +
+                  decoded.year +
+                  " модельному року. Можливий випуск у " +
+                  (decoded.year - 1) +
+                  " році. Перевірте ринок і код двигуна на табличці.";
+              } else if (exact.length) a = exact;
+              else if (same.length) {
+                a = same;
+                if (y) code = "";
+              } else if (m) code = "";
+            }
+          }
+        } else {
+          const terms = raw.split(/\s+/).map(norm).filter(Boolean);
+          a = cars.filter((c) =>
+            terms.every((t) =>
+              /^(19|20)\d{2}$/.test(t) ? c.ys.includes(t) : c.key.includes(t),
+            ),
+          );
+          if (terms.length)
+            a.sort(
+              (c, d) =>
+                Number(terms.includes(norm(d.m))) -
+                Number(terms.includes(norm(c.m))),
+            );
+        }
+        for (const [i, s] of sel.entries()) {
+          const field = (c) =>
+              i === 2
+                ? c.ys.length
+                  ? c.ys
+                  : ["Без року"]
+                : [c[["b", "m", "y", "r"][i]]],
+            v = s.value,
+            opts = unique(a.flatMap(field));
+          if (i === 2) opts.sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
+          s.innerHTML =
+            '<option value="">Усі</option>' +
+            opts.map((x) => "<option>" + esc(x) + "</option>").join("");
+          if (opts.includes(v)) s.value = v;
+          if (s.value) a = a.filter((c) => field(c).includes(s.value));
+        }
+        if ($("#system").value !== "")
+          a = a.filter((c) => c.cover.includes(+$("#system").value));
+        const src = $("#origin").value;
+        if (src) a = a.filter((c) => sourceType(c) === src);
+        // Put maintenance data ahead of A/C-only matches.
+        if (
+          raw ||
+          sel.some((s) => s.value) ||
+          src ||
+          $("#system").value !== ""
+        ) {
+          const rank = (c) =>
+            c.kind === "hella" || c.kind === "ac"
+              ? 5
+              : c.general
+                ? 3
+                : c.kind === "cc"
+                  ? 4
+                  : c.records
+                    ? 1
+                    : c.kind === "xado" ||
+                        c.kind === "ref" ||
+                        c.kind === "other" ||
+                        c.kind === "aral"
+                      ? 2
+                      : 0;
+          a.sort((x, y) => rank(x) - rank(y));
+        }
+        candidates = a;
+        limit = 60;
+        $("#hint").innerHTML =
+          (tip ? '<div class="notice">' + esc(tip) + "</div>" : "") +
+          '<p class="note">' +
+          (a.length
+            ? "Знайдено варіантів — " +
+              a.length +
+              (raw || sel.some((s) => s.value) ? "" : ". " + counts)
+            : error
+              ? ""
+              : "Збігів немає. Спробуйте назву латиницею або приберіть рік.") +
+          "</p>";
+        results.scrollTop = 0;
+        display();
+      }
+      $("#origin").onchange = $("#system").onchange = update;
+      q.oninput = () => {
+        $("#system").value = $("#origin").value = "";
+        sel.forEach((s) => (s.value = ""));
+        update();
+      };
+      sel.forEach(
+        (s, i) =>
+          (s.onchange = () => {
+            sel.slice(i + 1).forEach((x) => (x.value = ""));
+            update();
+          }),
+      );
+      results.onclick = (e) => {
+        const el = e.target.closest("[data-i]");
+        if (!el) return;
+        current = cars[+el.dataset.i];
+        vin = code;
+        chosenYear =
+          sel[2].value || q.value.match(/\b(?:19|20)\d{2}\b/)?.[0] || (code && vinYears.find((y) => current.ys.includes(y))) || "";
+        if (!current.ys.includes(chosenYear)) chosenYear = "";
+        example = false;
+        originalText = false;
+        category = "Усі";
+        term = "";
+        modal.close();
+        unit = want || ($("#system").value === "8" ? "front" : "");
+        const jump = unit;
+        render();
+        window.scrollTo(0, 0);
+        if (jump) $("#oem")?.scrollIntoView();
+      };
+      q.onkeydown = (e) => {
+        if (e.key === "Enter" && candidates.length)
+          results.querySelector("button").focus();
+      };
+      update();
+      q.focus();
+      q.setSelectionRange(q.value.length, q.value.length);
+    }
+    $("#choose").onclick = () => picker();
+    quick.oninput = () => picker(quick.value);
+    quick.onkeydown = (e) => {
+      if (e.key === "Enter") picker(quick.value);
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !modal.open && e.target.tagName !== "INPUT") {
+        e.preventDefault();
+        picker();
+      }
+    });
+    function drawing(suv) {
+      const wheel = (x) =>
+        `<g transform="translate(${x} 103)" fill="#f9fbfb"><circle r="31" fill="#254451"/><circle r="23"/><circle r="19"/>${Array.from({ length: 10 }, (_, i) => '<path transform="rotate(' + 36 * i + ')" d="M-2 -5L-4 -18L2 -19L2 -6Z" fill="#8ca3aa"/>').join("")}<circle r="5" fill="#183640"/></g>`;
+      return `<svg viewBox="0 0 430 146" aria-hidden="true"><g fill="none" stroke="#839ba2" stroke-width=".9"><path d="M13 134H422M92 4V141M337 4V141" stroke-dasharray="4 4"/><path d="M92 10H337m-245-4v8m245-8v8"/></g><g stroke="#254451" stroke-width="1.7" stroke-linejoin="round"><path fill="#e1ebed" d="M24 107L20 95L25 73L39 60Q62 48 132 45L${suv ? "180 21Q204 13 335 19L367 21L359 26L389 53" : "181 28Q244 5 310 31L362 52"}L397 58L402 82L408 90L404 107L368 114H55Z"/><path fill="#fff" d="M28 74L37 61Q71 50 137 49L187 24Q224 14 324 23L352 29L379 57L285 68L132 70L63 59Z" stroke="none"/><path fill="#698994" d="M141 51L${suv ? "185 25Q212 18 329 24L362 48L327 52" : "187 31Q259 9 342 50"}L223 56Z"/><path d="M225 21L220 56M296 23L307 53" stroke-width="6"/><path d="M150 53L137 65L142 101H278L304 59L298 52M220 55L218 103M40 60L130 64L383 55M142 92L270 96L288 84" fill="none" stroke-width="1"/><path fill="#23434f" d="M25 74L59 67L41 66L33 68ZM390 56L356 60L380 68H396M192 63h15m56-2h15M142 108h146v5H142ZM24 95L40 92L35 103H24M155 53l12-8h12v9l-15 2Z"/><path d="M54 108a38 38 0 0 1 76 0M299 108a38 38 0 0 1 76 0" stroke-width="5" fill="none"/>${wheel(92)}${wheel(337)}</g></svg>`;
+    }
+    const tones = {
+      oil: ["#fff2d6", "#975700"],
+      gear: ["#e9efff", "#395db3"],
+      cool: ["#def5f3", "#007570"],
+      brake: ["#ffe9e5", "#ab4136"],
+      axle: ["#eeeafa", "#65429d"],
+      air: ["#e1f4ff", "#176786"],
+    };
+    function cells(a, head) {
+      return a
+        .map((v, i) => '<div data-label="' + head[i] + '">' + v + "</div>")
+        .join("");
+    }
+    function grid(c, all = false) {
+      const h = ["Система", "Специфікація", "Об’єм / маса", "Обслуговування"];
+      return (
+        '<article><div class="row thead">' +
+        h.map((x) => "<div>" + x + "</div>").join("") +
+        "</div>" +
+        c.items
+          .filter(
+            (x) =>
+              all ||
+              category === "Усі" ||
+              (category === "Охолодження"
+                ? x[0] === "cool"
+                : cat(x) === category),
+          )
+          .map(([k, n, s, t, q, l, p, d, note, ids = [], src]) => {
+            const [bg, fg] = tones[k] || ["#eef3f4", "#45606a"];
+            return `<details ${all ? "open" : ""}><summary class="row"><div class="flex"><span style="--bg:${bg};--fg:${fg}" class="ico">${icon(k, 23)}</span><b>${n}</b></div>${cells(
+              [
+                [s, t],
+                [q, l],
+                [p, d],
+              ].map(([v, u]) => "<b>" + v + "</b><small>" + u + "</small>"),
+              h.slice(1),
+            )}<span class="arrow">${icon("down")}</span></summary><div class="more"><p>${note}</p>${ids.length ? "<p><b>В українських каталогах</b> · " + ids.map((i) => goods[i]).join(" · ") + "</p>" : ""}${src ? '<p class="srcl">Джерело · ' + link(src[0], src[1]) + "</p>" : ""}</div></details>`;
+          })
+          .join("") +
+        "</article>"
+      );
+    }
+    function cat([k]) {
+      return k === "gear" || k === "axle"
+        ? "Трансмісія"
+        : k === "oil" || k === "cool"
+          ? "Двигун і охолодження"
+          : "Інші системи";
+    }
+    function table(c, all = false) {
+      const tr = originalText ? (x) => x : uk;
+      const h = ["Параметр", "Умови та модифікація", "Значення", "Стор."];
+      let out = "";
+      for (const [g, keys] of Object.entries(groups)) {
+        const entries = c.records.filter(
+          ([k, q, v]) =>
+            keys[k] &&
+            (all ||
+              !term ||
+              term
+                .split(/\s+/)
+                .every((x) =>
+                  norm([g, keys[k], q, v, uk(q), uk(v)].join(" ")).includes(
+                    norm(x),
+                  ),
+                )),
+        );
+        if (!entries.length) continue;
+        out +=
+          "<h3>" +
+          g +
+          '</h3><div class="row thead">' +
+          h.map((x) => "<div>" + x + "</div>").join("") +
+          "</div>";
+        for (const [k, q, v, u, p] of entries) {
+          const original = v + " " + u;
+          out +=
+            '<div class="row">' +
+            cells(
+              [
+                keys[k],
+                esc(tr(q) || "Не уточнено"),
+                "<b>" + esc(tr(original)) + "</b>",
+                pageLink(c, p),
+              ],
+              h,
+            ) +
+            "</div>";
+        }
+      }
+      return out
+        ? '<article class="records">' + out + "</article>"
+        : '<p class="notice">Збігів немає. Очистьте фільтр, щоб побачити всі записи.</p>';
+    }
+    function render(all = false) {
+      const c = current,
+        rec = c.records;
+      const relatives = siblings.get(c.b + "|" + c.m);
+      const grades = (
+        rec
+          ? rec
+              .filter(([k]) => k === "oil_viscosity" || k === "oil_spec")
+              .map((r) => r[2])
+          : c.items.filter((r) => r[0] === "oil").map((r) => r[2])
+      )
+        .join(" ")
+        .toUpperCase()
+        .replace(/\s/g, "")
+        .replace(/W-?/g, "W-");
+      const brakeSpecs = (
+        rec
+          ? rec.filter((r) => r[0] === "brake_fluid_spec")
+          : c.items.filter((r) => r[0] === "brake")
+      )
+        .map((x) => x[2])
+        .join(" ");
+      const options =
+        !rec && (!c.kind || c.box)
+          ? []
+          : goods.slice(0, 5).filter((item, i) => {
+              if (i === 4)
+                return (
+                  /DOT[ -]?[34]\b/i.test(brakeSpecs) &&
+                  !/LV|class ?6|клас ?6|DOT[ -]?5|Hydraulan/i.test(brakeSpecs)
+                );
+              const target = item.match(/\d+W-\d+/)?.[0];
+              return (
+                target &&
+                new RegExp("(^|[^0-9])" + target + "(?![0-9])").test(grades)
+              );
+            });
+      const warning = c.general
+        ? "Загальні відомості за моделлю без прив’язки до року, ринку чи конкретної комплектації. Це не заводський регламент для вибраного VIN. Перед роботою підтвердьте дані в посібнику. Друк охоплює всі рядки."
+        : rec
+          ? "Друк охоплює всі рядки видання, зокрема приховані фільтром. Витяг містить окремі параметри. Ринок не зазначений. Звірте рік видання, код двигуна, коробку й умови в кожному рядку. Пропуск не означає, що рідина не потрібна."
+          : c.notice;
+      const src =
+        '<div class="sources"><p>' +
+        linkify(esc(c.source)) +
+        "</p>" +
+        (rec
+          ? linkify("<p>Витяг і частковий переклад · cardir.ru/dannye/ · CC BY 4.0 · creativecommons.org/licenses/by/4.0/</p>")
+          : "") +
+        (vin
+          ? "<p>Комплектацію вибрано вручну. Звірте VIN та заводську табличку перед роботою.</p>"
+          : "") +
+        "</div>";
+      const tabs = [...new Set(c.items?.map(cat) || [])];
+      if (tabs.length === 1) tabs.length = 0;
+      if (c.b === "Tesla" && !rec && tabs.includes("Двигун і охолодження"))
+        tabs.splice(tabs.indexOf("Двигун і охолодження"), 1, "Охолодження");
+      main.innerHTML = `<section class="card"><div class="info"><div class="tag ${rec || c.kind ? "warn" : ""}">${icon(rec || c.kind ? "book" : "check", 15)}${example ? "Приклад · " : ""}${c.general ? "Довідка за моделлю" : rec ? "Витяг із посібника" : c.badge || "За даними виробника"}</div><h2>${esc(c.b + " " + c.m)} <span style="color:#647983;font-weight:450">· ${esc(chosenYear || c.y)}</span></h2><p>${chosenYear && c.y !== chosenYear ? "Покоління " + esc(c.y) + " · " : ""}${esc(c.v)} · ${rec || c.r === unk ? "Ринок не зазначено" : c.r}</p>${vin ? "<p>VIN " + esc(vin) + (legacyVIN(vin) ? " · модельний рік " + legacyVIN(vin).year : "") + " · вибрано вручну</p>" : ""}</div>${rec || (c.kind && !c.box) ? "" : '<div class="art">' + drawing(c.m === "CX-5" || c.m === "Model Y") + "</div>"}<div class="actions"><button class="btn dark" id="print">${icon("print")}Друкувати</button><button class="btn" id="change">Змінити авто</button>${relatives.length > 1 ? '<button class="btn" id="related">Усі картки моделі · ' + relatives.length + "</button>" : ""}</div></section>
+<div class="tools"><h3>${c.general ? "Дані каталогу" : rec ? "Дані посібника" : "Рідини та інтервали"} <span>· ${(rec || c.items).length}</span></h3>${rec ? '<button class="btn" id="language">Мова джерела</button><input type="search" class="field filter" placeholder="Фільтр за двигуном, допуском…" aria-label="Фільтр записів">' : '<div class="chipset">' + ["Усі", ...tabs].map((x) => '<button aria-pressed="' + (x === category) + '" class="' + (x === category ? "active" : "") + '">' + x + "</button>").join("") + "</div>"}</div>
+${warning ? '<div class="notice">' + esc(warning) + "</div>" : ""}
+<section id="data">${rec ? table(c, all) : grid(c, all)}</section>
+${c.kind === "oem" ? "" : oemPanel(c)}
+<p class="note">Керуйтеся першою з указаних меж часу або пробігу. Повна місткість системи може перевищувати об’єм сервісної заміни. Перед заправкою звірте дані з актуальною документацією за VIN.</p>
+${
+  options.length
+    ? '<details class="ref"><summary>Матеріали в Україні · для звірки допусків</summary><div class="sources"><p>Приклади з EXIST.UA за в’язкістю SAE або класом DOT. Сумісність із цим авто й наявність у продажу не підтверджено. Звірте допуски виробника, зокрема вимоги до низької в’язкості.</p>' +
+      options.map((x) => "<p>" + x + "</p>").join("") +
+      "</div></details>"
+    : ""
+}
+${c.b !== "Tesla" && (!c.kind || c.box) ? '<p class="note">Приклади з каталогу EXIST.UA. Звірте в’язкість, усі допуски й етикетку конкретної партії. Наявність у продажу не перевіряється.</p>' : ""}
+<div class="foot"><button id="source">${icon("book")}Джерела та примітки</button><span>${counts}</span></div><div class="print">${src}</div>`;
+      showUnit(all ? "" : unit);
+      document.querySelectorAll("#oem [data-unit]").forEach((b) => (b.onclick = () => showUnit(b.dataset.unit)));
+      $("#change").onclick = () => picker();
+      if ($("#related"))
+        $("#related").onclick = () => {
+          picker();
+          $("#s0").value = c.b;
+          $("#s0").onchange();
+          $("#s1").value = c.m;
+          $("#s1").onchange();
+        };
+      $("#print").title = "Друк усіх систем і модифікацій вибраної карти";
+      $("#print").onclick = () => window.print();
+      $("#source").onclick = () =>
+        openDialog(
+          "Джерела та примітки",
+          src +
+            '<div class="sources">' +
+            (c.kind && !c.box && c.kind !== "manual"
+              ? "<p>Незалежний довідник. Комплектація та допустимі рідини можуть відрізнятися залежно від ринку.</p>"
+              : rec
+                ? linkify(credits)
+                : "<p>Для місцевих матеріалів використано каталог EXIST.UA та технічні описи Motul. Підбір за класом не є окремим схваленням автовиробника.</p>") +
+            "</div>",
+        );
+      if (rec) {
+        const language = $("#language");
+        const refreshText = () => {
+          language.textContent = originalText
+            ? "Українські терміни"
+            : "Мова джерела";
+        };
+        refreshText();
+        language.onclick = () => {
+          originalText = !originalText;
+          refreshText();
+          $("#data").innerHTML = table(c);
+        };
+        $(".filter").value = term;
+        $(".filter").oninput = (e) => {
+          term = e.target.value;
+          $("#data").innerHTML = table(c);
+        };
+      } else
+        document.querySelectorAll(".chipset button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              category = b.textContent;
+              render();
+            }),
+        );
+    }
+    let restore;
+    window.onbeforeprint = () => {
+      if (restore) return;
+      const old = [...main.querySelectorAll("details")].map((el) => el.open);
+      restore = () => {
+        render();
+        main.querySelectorAll("details").forEach((el, i) => (el.open = old[i]));
+        restore = null;
+      };
+      render(true);
+    };
+    window.onafterprint = () => restore?.();
+    render();
+  </script>
+</html>
