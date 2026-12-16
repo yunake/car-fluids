@@ -845,6 +845,23 @@
     .units button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 18px; padding: 7px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
     .units .active { background: #08635e; border-color: #08635e; color: #fff; }
     .oem .row[hidden] { display: none; }
+    .cmp { margin-top: 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 12px 16px; }
+    .cmp summary { cursor: pointer; font-weight: 650; font-size: 16px; color: #08635e; padding: 4px 0; }
+    .cmpin { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+    .cmpin textarea, .cmpadd textarea { display: block; width: 100%; height: auto; margin-top: 6px; padding: 9px 11px; font: inherit; font-size: 13px; resize: vertical; }
+    .cmp small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .cmp article { margin-top: 12px; }
+    .cmp .row { grid-template-columns: 1fr 1.7fr 1.2fr; align-items: start; font-size: 14px; }
+    .cmp .row + .row { border-top: 1px solid var(--line); }
+    .cmp .row > div > div + div { margin-top: 8px; }
+    .cmp .row select { display: block; width: 100%; max-width: 100%; margin-top: 5px; font-size: 13px; }
+    .cmp .alien { color: #8d2317; }
+    .verdict { display: table; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; background: #e9eef0; color: #34505b; }
+    .verdict.ok { background: #d9f0e4; color: #0b5a36; }
+    .verdict.bad { background: #fbe0dc; color: #8d2317; }
+    .verdict.one { background: #fdf0d2; color: #6d4c00; }
+    @media (max-width: 850px) { .cmpin { grid-template-columns: 1fr; } .cmp .row { display: block; } .cmp .thead { display: none; } .cmp .row > div + div { margin-top: 8px; } }
+    @media print { .cmp:not([open]), .cmp .note, .cmpin, .cmpadd, .cmp .btn { display: none; } }
     @media print { .units { display: none; } }
     .btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .scroll { overflow-x: auto; margin: 8px 0 14px; }
@@ -1184,6 +1201,285 @@
     function splitUnit(raw) {
       for (const [u, re] of unitWords) if (re.test(raw)) return [u, raw.replace(re, " ").replace(/\s+/g, " ").trim()];
       return ["", raw];
+    }
+
+    // ---- Порівняння підбирачів виробників олив ----
+    // Механік відкриває підбирач, копіює сторінку рекомендацій і вставляє її сюди. Дані лишаються у браузері.
+    // pool — спільна база даних: збіг двох брендів з однієї бази не є незалежним підтвердженням.
+    const cmpBrands = [
+      { k: "total", n: "TotalEnergies", pool: "A", u: (q) => "https://lubconsult.totalenergies.ua/totalenergies-ua/search?q=" + encodeURIComponent(q) },
+      { k: "motul", n: "Motul", pool: "B", u: () => "https://www.motul.com/uk-UA/lubricants" },
+      { k: "shell", n: "Shell", pool: "", u: () => "https://shell.ig.ua/lube-match/" },
+      { k: "mobil", n: "Mobil", pool: "A", u: () => "https://www.mobil.co.uk/en-gb/engine-oil" },
+      { k: "lm", n: "Liqui Moly", pool: "B", u: () => "https://www.liqui-moly.com/en/gb/partners/service/oil-guide-for-your-vehicle.html" },
+      { k: "other", n: "Інший виробник", pool: "", u: null },
+    ];
+    const cmpNodes = ["oil", "mt", "at", "cvt", "dct", "transfer", "front", "rear", "axle", "coolant", "brake", "clutch", "steering"];
+    // Допуски кількох типових продуктів (зі сторінок продуктів виробника); решту додає користувач.
+    const cmpSeed = {
+      "TRAXIUM AXLE 7 80W-90": "API GL-5", "TRAXIUM AXLE 8 75W-90": "API GL-5", "TRAXIUM GEAR 6 75W-85": "API GL-4",
+      "TRAXIUM GEAR 8 75W-80": "API GL-4+ PSA B71 2330", "TRAXIUM DUAL 9 FE 75W-90": "API GL-4 API GL-5 API MT-1 SAE J2360",
+      "FLUIDMATIC D3": "DEXRON III-H MERCON MB 236.2 MB 236.5 MB 236.6 MB 236.7 MB 236.8 MB 236.10", "HBF 4": "DOT 4",
+      "QUARTZ INEO LONG LIFE 5W-30": "ACEA C3 MB 229.31 MB 229.51 MB 229.52 BMW LL-04 Porsche C30 VW 504.00 VW 507.00 VW 505.00 VW 505.01",
+    };
+    const cmpNorm = (s) => s.toUpperCase().replace(/[™®]|\(R\)/g, "").replace(/^(?:TOTALENERGIES|TOTAL)\s+/, "").replace(/\s+/g, " ").trim();
+    function cmpNode(line, prev) {
+      const s = line.trim().toLowerCase().replace(/^recommended products for\s+/, "");
+      if (!s || s.length > 110 || /[.!?:]$/.test(s) || /\d+w-?\d/.test(s)) return "";
+      if (/цільове призначення|тип продукту|тип двигуна|intended use|target use|application$/i.test(prev)) return "";
+      if (/^(?:компресор|система кондиц|кондиц|air.?con|grease|точки змащ|hub|wheel|підвіс|suspension|вам також|політика щодо|at the same time|all rights reserved|disclaimer)/.test(s)) return "skip";
+      if (/^(?:коробка|кпп|трансмісі|трансмисси|transmission|transaxle|gearbox)/.test(s)) {
+        if (/cvt|варіатор|вариатор|безступ|бесступ|variable/.test(s)) return "cvt";
+        if (/semi|напівавт|полуавт|подвійн|двойн|dual.?clutch|dct|dsg|робот/.test(s)) return "dct";
+        if (/ручн|механ|manual/.test(s)) return "mt";
+        return /автомат|automatic/.test(s) ? "at" : "";
+      }
+      if (/^(?:роздав|раздат|transfer)/.test(s)) return "transfer";
+      if (/^(?:диференц|дифференц|differential|final drive|головна передача|главная передача|(?:міст|мост|редуктор|axle)(?:\s|,|$))/.test(s) || /^(?:передн|задн|front|rear)\S*\s.*(?:диф|міст|мост|редукт|diff|axle)/.test(s))
+        return /перед(?!ач)|front/.test(s) ? "front" : /задн|rear/.test(s) ? "rear" : "axle";
+      if (/^(?:двигун|двигатель|engine|motor)(?:[\s,(]|$)/.test(s) && !/^engine (?:oil|capacity|spec)/.test(s)) return "oil";
+      if (/^(?:охолодж|охлажд|cooling|coolant|система охолодж|система охлажд)/.test(s)) return "coolant";
+      if (/^(?:зчепл|сцепл|clutch|hydraulic clutch|система гідравлічн\S* зчепл)/.test(s)) return "clutch";
+      if (/^(?:гальм|тормоз|brake|hydraulic brake|система гідравлічн\S* гальм|гідравлічн\S* гальм)/.test(s)) return "brake";
+      if (/^(?:підсилювач|гідропідсил|усилитель|гидроусил|рульов|power.?steer|steering)/.test(s)) return "steering";
+      return "";
+    }
+    // Допуски з тексту у єдиному записі; набір залежить від вузла, щоб опис олив не змішував системи.
+    function cmpStd(text, node) {
+      const t = String(text).replace(/[™®]/g, "").replace(/[‐‑–—]/g, "-"), out = new Set();
+      const add = (re, f) => { for (const m of t.matchAll(re)) [].concat(f(m)).forEach((x) => x && out.add(x.toUpperCase().replace(/DEXRON|MERCON|PORSCHE|TOYOTA|NISSAN|MATIC|FORD|RENAULT|VOLVO/g, (w) => w[0] + w.slice(1).toLowerCase()).replace(/DEXOS/, "dexos"))); };
+      if (node === "brake" || node === "clutch") {
+        add(/DOT[-\s]?(3|4|5\.1)(?:\s?[&/,+]\s?(?:DOT[-\s]?)?(4|5\.1))?(?![.\d])/gi, (m) => ["DOT " + m[1], m[2] && "DOT " + m[2]]);
+        add(/DOT[-\s]?4\s?(?:LV|ESP|HP)|(?:class|клас|iso 4925)\D{0,9}6(?!\d)/gi, () => ["DOT 4", "DOT 4 LV"]);
+        add(/RBF 660/g, () => "DOT 4");
+        add(/LHM/g, () => "LHM");
+        return out;
+      }
+      if (node === "coolant") {
+        add(/\bG[-\s]?(11|12\+\+|12\+|12|13|30|33|34|40|48|05|64|65)(?![\d.])/g, (m) => "G" + m[1]);
+        add(/MB[-\s]?(?:approval )?(32[56]\.\d)/gi, (m) => "MB " + m[1]);
+        add(/WSS[-\s]?M97[-\s]?B\s?(\d\d)(?:[-\s]?([A-Z]\d?))?/gi, (m) => "WSS-M97B" + m[1] + (m[2] ? "-" + m[2] : ""));
+        add(/TL[-\s]?774[-\s]?([A-L])/gi, (m) => "TL 774-" + m[1]);
+        add(/41-01-001\/?[-\s]*([STUV])?/gi, (m) => "Renault 41-01-001" + (m[1] ? " " + m[1] : ""));
+        add(/B71[-\s]?(\d{4})/g, (m) => "PSA B71 " + m[1]);
+        add(/(9\.55523|ASTM D ?3306|BS ?6580|FL-?22|RNES-B-00014)/gi, (m) => m[1].toUpperCase().replace(/([A-Z]) ?(\d{4})$/, "$1 $2"));
+        add(/GM\s?(6277M|6043M|1940663)|DEX-?COOL/gi, (m) => (m[1] ? "GM " + m[1] : "DEX-COOL"));
+        add(/\b(P-?OAT|Si-?OAT|H-?OAT|OAT)\b/g, (m) => m[1].replace("-", ""));
+        return out;
+      }
+      if (node === "oil") {
+        add(/\b([ABC][1-7])(?:\/(B\d))?(?:-\d\d)?\b(?!\d|\.\d)/g, (m) => (/ACEA/.test(t) ? "ACEA " + m[1] + (m[2] ? "/" + m[2] : "") : ""));
+        add(/\bS([GHJLMNPQ])(?:\s?PLUS)?\b(?!\w)/g, (m) => (/API/.test(t) ? "API S" + m[1] : ""));
+        add(/\b(C[FGHIJK]-4)\b/g, (m) => "API " + m[1]);
+        add(/GF-?([4567])[AB]?/g, (m) => "ILSAC GF-" + m[1]);
+        add(/(?:VW\D{0,12}|[\s,/])(50[0-9])[.\s]?(0[01])(?!\d)/g, (m) => "VW " + m[1] + " " + m[2]);
+        add(/(22[6-9]\.\d{1,2})/g, (m) => "MB " + m[1]);
+        add(/\bLL-?(01|04|12|14|17|98)(?:\s?FE\+?)?(?!\d)/g, (m) => "BMW " + m[0].replace(/LL-?/, "LL-"));
+        add(/dexos\s?([12DR])/gi, (m) => "dexos" + m[1]);
+        add(/\bRN\s?(0700|0710|0720|17(?:\s?FE|\s?RSA)?)/g, (m) => "Renault RN" + m[1]);
+        add(/B71[-\s]?(\d{4})/g, (m) => "PSA B71 " + m[1]);
+        add(/(?:WSS[-\s]?)?M2C[-\s]?(\d{3})[-\s]?([A-F]\d?)/gi, (m) => "Ford M2C" + m[1] + "-" + m[2]);
+        add(/9\.55535-([A-Z0-9]{1,4})/g, (m) => "FIAT 9.55535-" + m[1]);
+        add(/\b(A40|C30|C20|C40)\b/g, (m) => (/PORSCHE/i.test(t) ? "Porsche " + m[1] : ""));
+        add(/RBS0-2AE|VCC 95200377/g, (m) => "Volvo " + m[0]);
+        return out;
+      }
+      add(/GL[-\s]?([3456])\s?(\+)?(?![\w.])/gi, (m) => ["GL-" + m[1], m[2] && "GL-4+"]);
+      add(/B71[-\s]?(2315|2330|2340)/g, (m) => "PSA B71 " + m[1]);
+      add(/MB[-\s]?(23[56]\.\d{1,2})/gi, (m) => "MB " + m[1]);
+      add(/\bG[-\s]?(0[05]\d)[-\s]?(\d{3})\b/g, (m) => "VW G " + m[1] + " " + m[2]);
+      add(/DEXRON[-\s]*(VI|III|II|LS|HP|ULV)|\bATF (VI|III|II)\b/gi, (m) => "DEXRON " + (m[1] || m[2]).toUpperCase());
+      add(/MERCON[-\s]*(ULV|LV|SP|V)?(?!\w)/gi, (m) => "MERCON" + (m[1] ? " " + m[1] : ""));
+      add(/ATF\s?\+\s?4/gi, () => "ATF+4");
+      add(/\bSP-?\s?(IV|III|II)(?:-?(?:M|RR))?\b/g, (m) => "SP-" + m[1]);
+      add(/JWS[-\s]?(3309|3324|3317|3320)/gi, (m) => "JWS " + m[1]);
+      add(/(?:TOYOTA|ATF)\s(?:TYPE\s)?(WS|T-?IV)\b/gi, (m) => "Toyota " + m[1].replace(/T-?IV/i, "T-IV"));
+      add(/MATIC[-\s]?(?:FLUID\s)?([DJSKW])\b/gi, (m) => "Nissan Matic " + m[1]);
+      add(/\bNS-?([123])\b/g, (m) => (node === "cvt" ? "Nissan NS-" + m[1] : ""));
+      add(/CHF\s?(7\.1|11\s?S|202)/gi, (m) => "CHF " + m[1].replace(" ", ""));
+      add(/\bMT-1\b/g, () => "API MT-1");
+      return out;
+    }
+    // Вищий клас покриває нижчий: DOT 4 → DOT 3, Dexron VI → III, API SP → SN…
+    const cmpChains = [["DOT 5.1", "DOT 4", "DOT 3"], ["DOT 4 LV", "DOT 4"], ["Dexron VI", "Dexron III", "Dexron II"], ["GL-4+", "GL-4"],
+      ["API SQ", "API SP", "API SN", "API SM", "API SL", "API SJ"], ["ILSAC GF-7", "ILSAC GF-6", "ILSAC GF-5", "ILSAC GF-4"], ["G12++", "G12+", "G12"]];
+    function cmpMeets(set) {
+      const o = new Set(set);
+      for (const ch of cmpChains) { const i = ch.findIndex((x) => o.has(x)); if (i >= 0) ch.slice(i).forEach((x) => o.add(x)); }
+      return o;
+    }
+    function cmpTop(set) {
+      const o = new Set(set);
+      for (const ch of cmpChains) { const i = ch.findIndex((x) => o.has(x)); if (i >= 0) ch.slice(i + 1).forEach((x) => o.delete(x)); }
+      return [...o];
+    }
+    const cmpLsd = /limited[-\s]slip|підвищеного тертя|\bLSD\b|\b(?:GEAR|300|AXLE|MOBILUBE|OIL|DEXRON) LS\b/i;
+    // Розбіжність стверджуємо лише там, де позначення справді порівнянні: інакше перелік допусків може бути просто неповним.
+    const cmpFam = (x) => (/^GL-/.test(x) ? "GL" : /^DOT/.test(x) ? "DOT" : /^ACEA/.test(x) ? "ACEA" : "");
+    const cmpClash = (sets) => ["GL", "DOT", "ACEA"].some((f) => {
+      const s = sets.map((o) => new Set([...o].filter((x) => cmpFam(x) === f)));
+      return s.every((o) => o.size) && !cmpAnd(s).size;
+    });
+    const cmpAnd = (sets) => sets.reduce((a, b) => new Set([...a].filter((x) => b.has(x))));
+    const cmpVis = (s) => [...new Set([...String(s).matchAll(/\b(\d{1,2}W)(?:[-\s/]?(\d{2,3}))?\b/gi)].map((m) => m[1].toUpperCase() + (m[2] ? "-" + m[2] : "")))];
+    const cmpProd = /^(?:TOTALENERGIES|TOTAL|ELF|MOBIL\S*|MOTUL|SHELL|LIQUI MOLY|CASTROL|FUCHS|TITAN|RAVENOL|ENI|PETRONAS|ENEOS|VALVOLINE|WOLF)\s+\S.{0,60}$/i;
+    const cmpLook = (dict, name) => { const n = cmpNorm(name); return dict[n] || cmpSeed[n] || ""; };
+    // Сторінка підбирача → [{node, label, cap, products: [{name, text}]}]
+    function cmpParse(text, brand) {
+      const lines = String(text).replace(/[­​]/g, "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean), out = [];
+      let sec = null, prod = null;
+      lines.forEach((l, i) => {
+        const prev = lines[i - 1] || "", node = cmpNode(l, prev);
+        if (node) {
+          prod = null;
+          sec = node === "skip" ? null : { node, label: l.replace(/\s+-\s+(?:рекомендований продукт|recommended product).*$/i, ""), cap: "", products: [] };
+          if (sec) out.push(sec);
+          return;
+        }
+        if (!sec) return;
+        const cap = l.match(/(?:об.єм(?: заливання)?|capacity)\s*:?\s*([\d.,]+(?:\s*\/\s*[\d.,]+)*)\s*(?:l\b|л|lit)/i);
+        if (cap && !sec.cap) sec.cap = cap[1].replace(/\./g, ",").replace(/\s*\/\s*/g, " / ") + " л";
+        const name = (cmpProd.test(l) && !/[.!?]$|\s(?:is|are|meets|has|це|є)\s|^total\s+\d/i.test(l)) || (brand === "lm" && /^\d{4,5}\s\d/.test(lines[i + 1] || "") && !/^\d/.test(l));
+        if (name) {
+          prod = sec.products.find((p) => p.name === l) || { name: l, text: "" };
+          if (!sec.products.includes(prod)) sec.products.push(prod);
+        } else if (prod) prod.text += "\n" + l;
+      });
+      return out.filter((s) => s.products.length);
+    }
+    const cmpStore = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+    // Рядки підбирачів, які вже є в каталозі.
+    function cmpBase(c, k) {
+      const host = { motul: "motul.com", lm: "liqui-moly.com" }[k];
+      if (!host) return [];
+      return specsFor(c).filter((r) => r[12] === "lube" && (oemSources[r[11]] || "").includes(host)).flatMap((r) =>
+        unitsOf(r[5], r[4], r[10]).filter((u, i, a) => cmpNodes.includes(u) && !(u === "axle" && a.length > 1)).map((node) => {
+          const parts = r[7].replace(/^Motul-recommended product specs:\s*/, "").split(" | "), names = (r[9] || r[8] || "").split(/\s*\/\s*(?=MOTUL)|,\s*(?=MOTUL)/);
+          return { node, label: r[4] + " · " + r[2] + "–" + r[3], cap: r[13], vis: r[6], url: oemSources[r[11]].split(" · ")[0],
+            products: parts.length > 1 ? parts.map((t, i) => ({ name: names[i] || "", text: t })) : [{ name: names.join(" / "), text: r[7] }] };
+        }));
+    }
+    function cmpEval(sec, dict) {
+      const items = sec.products.map((p) => ({ name: p.name, std: cmpStd(p.name + "\n" + p.text + "\n" + cmpLook(dict, p.name), sec.node) }));
+      const known = items.filter((p) => p.std.size);
+      const sets = known.map((p) => cmpMeets(p.std));
+      return { std: known.length ? cmpAnd(sets) : new Set(), clash: sets.length > 1 && cmpClash(sets), lsd: sec.products.some((p) => cmpLsd.test(p.name + " " + p.text)), known: known.length, unknown: items.filter((p) => !p.std.size).map((p) => p.name),
+        vis: ["brake", "clutch", "coolant"].includes(sec.node) ? [] : cmpVis([sec.vis, ...sec.products.map((p) => p.name)].join(" ")), n: items.length };
+    }
+    // Висновок за вузлом: list = [{brand, ev}], oem — вимоги виробника авто.
+    function cmpVerdict(list, node, oem) {
+      const got = list.filter((x) => x.ev.known), pools = new Set(got.map((x) => x.brand.pool).filter(Boolean));
+      if (!got.length) return { cls: "", title: "Допуск не розпізнано", text: "Додайте нижче сторінку продукту з його специфікаціями.", std: [] };
+      const common = cmpAnd(got.map((x) => x.ev.std)), std = cmpTop(common);
+      const clash = got.some((x) => x.ev.clash) || (got.length > 1 && cmpClash(got.map((x) => x.ev.std)));
+      const r = clash
+        ? { cls: "bad", title: "Розбіжність", text: got.some((x) => x.ev.clash) ? "Продукти одного виробника мають різні класи: ймовірно, тут кілька варіантів агрегату." : "Класи в рекомендаціях різні. Визначайте за кодом агрегату та посібником." }
+        : !common.size
+          ? { cls: "one", title: "Порівняти не вдалося", text: "Виробники називають різні допуски, спільного в переліках немає. Додайте сторінки продуктів із повними специфікаціями." }
+          : pools.size > 1
+            ? { cls: "ok", title: "Збіг двох баз даних", text: "" }
+            : { cls: "one", title: "Одна база даних", text: got.length > 1 && pools.size === 1 && got.every((x) => x.brand.pool) ? "Ці виробники, ймовірно, беруть дані з однієї бази, тому їх збіг нічого не підтверджує." : "" };
+      if (oem.length) {
+        const o = cmpStd(oem.join("\n"), node);
+        if (o.size && common.size) {
+          if ([...o].some((x) => common.has(x))) r.oem = "Узгоджується з вимогою виробника авто.";
+          else if (cmpClash([o, common])) (r.cls = "bad"), (r.title = "Не збігається з вимогою авто"), (r.oem = "Пріоритет має вимога виробника авто.");
+        }
+      }
+      return { ...r, std };
+    }
+
+    const cmpOpen = new Set();
+    // Ключ включає повну назву картки й рік: вставлене для одного авто не повинно потрапити до іншого.
+    const cmpKey = (c) => "cmp:" + [c.b, c.m, c.y, c.v, c.id ?? "", chosenYear || ""].join("|");
+    function cmpPanel(c) {
+      const empty = !specsFor(c).some((r) => r[12] === "oem");
+      return '<details class="cmp" id="cmp"' + (empty || cmpOpen.has(cmpKey(c)) ? " open" : "") + "><summary>Порівняти підбирачі виробників олив</summary>" + '<div id="cmpBody"></div></details>';
+    }
+    function cmpMount(c) {
+      const box = $("#cmp");
+      if (!box) return;
+      const key = cmpKey(c), dictKey = "cmp:products";
+      let texts = cmpStore(key) || {}, dict = cmpStore(dictKey) || {}, pick = {}, more = !!(texts.shell || texts.mobil || texts.lm || texts.other);
+      const year = chosenYear || (c.ys.length === 1 ? c.ys[0] : "");
+      const q = [c.b, c.m.replace(/\s*\(.*?\)/g, ""), /^\d{4}$/.test(year) ? year : ""].filter(Boolean).join(" ");
+      const secsOf = (b) => (texts[b.k] ? cmpParse(texts[b.k], b.k) : cmpBase(c, b.k));
+      function results() {
+        const all = cmpBrands.map((b) => ({ b, secs: secsOf(b) })).filter((x) => x.secs.length);
+        if (!all.length) return "";
+        const missing = new Map();
+        const rows = cmpNodes.map((node) => {
+          const oemRows = specsFor(c).filter((r) => r[12] === "oem" && unitsOf(r[5], r[4], r[10]).includes(node));
+          const list = [], cells2 = [];
+          for (const { b, secs } of all) {
+            const mine = secs.filter((s) => s.node === node);
+            if (!mine.length) continue;
+            const evs = mine.map((s) => cmpEval(s, dict)), id = b.k + ":" + node;
+            const same = evs.every((e) => cmpTop(e.std).sort().join() === cmpTop(evs[0].std).sort().join() && e.vis.join() === evs[0].vis.join());
+            const i = pick[id] ?? (same ? 0 : -1);
+            const sel = mine.length > 1 && !same
+              ? '<select class="field" data-pick="' + id + '" aria-label="Модифікація, ' + esc(b.n) + '"><option value="-1">Оберіть модифікацію (' + mine.length + ")</option>" +
+                mine.map((s, j) => '<option value="' + j + '"' + (j === i ? " selected" : "") + ">" + esc(s.label + (s.cap ? " · " + s.cap : "")) + "</option>").join("") + "</select>"
+              : "";
+            if (i < 0) { cells2.push("<div><b>" + esc(b.n) + "</b>" + sel + "</div>"); continue; }
+            const s = mine[i], e = evs[i];
+            list.push({ brand: b, ev: e });
+            e.unknown.forEach((n) => missing.set(cmpNorm(n), [n, b.k]));
+            cells2.push("<div><b>" + esc(b.n) + "</b> " + esc([e.vis.join(" / "), cmpTop(e.std).join(", ")].filter(Boolean).join(" · ") || "допуск не розпізнано") + sel +
+              "<small>" + esc(s.products.slice(0, 3).map((p) => p.name).join("; ") + (s.products.length > 3 ? " та ще " + (s.products.length - 3) : "")) + (s.cap ? " · об’єм " + esc(s.cap) : "") +
+              (e.lsd ? " · є варіант для диференціала підвищеного тертя" : "") + (s.url ? " · " + link(s.url, "вже в каталозі") : "") + "</small></div>");
+          }
+          if (!cells2.length) return "";
+          const v = list.length ? cmpVerdict(list, node, oemRows.map((r) => r[7] + "\n" + r[8])) : { cls: "", title: "Оберіть модифікацію", text: "", std: [] };
+          const vis = list.map((x) => x.ev.vis).filter((x) => x.length), visSame = vis.length > 1 && cmpAnd(vis.map((x) => new Set(x))).size === 0;
+          return '<div class="row">' + cells([
+            "<b>" + esc(unitNames[node] || sysNames[node]) + "</b>" + (oemRows.length ? "<small>Виробник авто: " + esc([...new Set(oemRows.map((r) => [r[6], r[7]].filter(Boolean).join(" · ")))].slice(0, 3).join("; ")) + "</small>" : "<small>Даних виробника авто немає</small>"),
+            cells2.join(""),
+            '<span class="verdict ' + v.cls + '">' + v.title + "</span><b>" + esc(v.std.join(", ") || "—") + "</b>" + (visSame ? "<small>В’язкість у рекомендаціях різна.</small>" : "") + [v.text, v.oem].filter(Boolean).map((x) => "<small>" + esc(x) + "</small>").join(""),
+          ], ["Вузол", "Рекомендації виробників олив", "Спільний допуск"]) + "</div>";
+        }).join("");
+        return '<article><div class="row thead"><div>Вузол</div><div>Рекомендації виробників олив</div><div>Спільний допуск</div></div>' + rows + "</article>" +
+          '<p class="note">«Спільний допуск» — те, що мають усі рекомендовані продукти; вимога авто може бути вужчою. «Одна база даних» — підтвердження ще немає: додайте рекомендацію з іншої бази (Total або Motul).</p>' +
+          (missing.size
+            ? '<div class="cmpadd"><p><b>Допуск не розпізнано:</b> ' + [...missing.values()].map(([n, k]) => (k === "total" ? link("https://lubricants.catalog.totalenergies.com/ua/uk_UA?search=" + encodeURIComponent(cmpNorm(n).replace(/\s*-?\d+°C$/, "").toLowerCase()), n) : esc(n))).join(", ") +
+              '. Відкрийте сторінку продукту, скопіюйте її повністю та вставте сюди. Каталог запам’ятає допуски для всіх авто.</p><textarea id="cmpProduct" class="field" rows="2" placeholder="Сторінка продукту" aria-label="Сторінка продукту"></textarea><p id="cmpMsg" class="note" role="status"></p></div>'
+            : "");
+      }
+      function draw() {
+        const shown = cmpBrands.filter((b, i) => i < 2 || more);
+        $("#cmpBody").innerHTML =
+          '<p class="note">Коли мануала немає: відкрийте підбирач, виберіть авто, скопіюйте сторінку рекомендацій (Ctrl+A, Ctrl+C) і вставте в поле. Каталог знайде спільний допуск для кожного вузла. Вставлене лишається тільки в цьому браузері.</p>' +
+          '<p class="note">Порівнюйте <b>Total</b> і <b>Motul</b>: судячи з будови їхніх підбирачів, у них різні бази даних. Mobil, імовірно, має ту саму базу, що й Total, а Liqui Moly — ту саму, що й Motul.</p>' +
+          '<div class="cmpin">' + shown.map((b) => {
+            const n = texts[b.k] ? cmpParse(texts[b.k], b.k).length : 0, base = texts[b.k] ? 0 : cmpBase(c, b.k).length;
+            const low = (texts[b.k] || "").toLowerCase(), alien = texts[b.k] && ![c.b, ...c.b.split(/[\s-]/).filter((x) => x.length > 3)].some((x) => low.includes(x.toLowerCase()));
+            return '<div><label for="cmp-' + b.k + '"><b>' + b.n + "</b></label> " + (b.u ? link(b.u(q), "Відкрити підбирач") : "") + '<textarea id="cmp-' + b.k + '" data-brand="' + b.k + '" class="field" rows="2" placeholder="Вставте скопійовану сторінку">' + esc(texts[b.k] || "") + "</textarea><small>" +
+              (alien ? '<b class="alien">На вставленій сторінці немає марки ' + esc(c.b) + ". Перевірте, чи це те авто.</b> " : "") + (texts[b.k] ? (n ? "Розпізнано рекомендацій: " + n : "Вузлів не розпізнано. Скопіюйте всю сторінку з результатом підбору.") : base ? "Використано рядки з каталогу: " + base : "") + "</small></div>";
+          }).join("") + "</div>" + (more ? "" : '<button class="btn" id="cmpMore">Інші виробники</button> ') + (Object.keys(texts).length ? '<button class="btn" id="cmpClear">Очистити</button>' : "") +
+          '<div id="cmpOut">' + results() + "</div>";
+        box.querySelectorAll("[data-brand]").forEach((a) => (a.onchange = () => {
+          const v = a.value.trim().slice(0, 200000);
+          if (v === (texts[a.dataset.brand] || "")) return;
+          if (v) texts[a.dataset.brand] = v; else delete texts[a.dataset.brand];
+          pick = {}; cmpStore(key, Object.keys(texts).length ? texts : null); cmpOpen.add(key); draw();
+        }, a.onpaste = () => setTimeout(() => a.onchange(), 0)));
+        if ($("#cmpMore")) $("#cmpMore").onclick = () => { more = true; draw(); };
+        if ($("#cmpClear")) $("#cmpClear").onclick = () => { texts = {}; pick = {}; cmpStore(key, null); draw(); };
+        wire();
+      }
+      function wire() {
+        box.querySelectorAll("[data-pick]").forEach((s) => (s.onchange = () => { pick[s.dataset.pick] = +s.value; $("#cmpOut").innerHTML = results(); wire(); }));
+        const a = $("#cmpProduct");
+        if (a) a.onpaste = () => setTimeout(() => {
+          const lines = a.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean), miss = cmpMissing();
+          const name = miss.find((n) => lines.some((l) => cmpNorm(l) === n)) || miss.find((n) => lines.some((l) => cmpNorm(l).replace(/\s*-?\d+°C$/, "") === n.replace(/\s*-?\d+°C$/, "")));
+          if (!name) { $("#cmpMsg").textContent = "На сторінці немає назви жодного з цих продуктів. Скопіюйте її повністю, разом із заголовком."; return; }
+          dict[name] = a.value.slice(0, 20000); cmpStore(dictKey, dict); draw();
+        }, 0);
+      }
+      const cmpMissing = () => [...new Set(cmpBrands.flatMap((b) => secsOf(b).flatMap((s) => cmpEval(s, dict).unknown.map(cmpNorm))))];
+      box.ontoggle = () => { box.open ? cmpOpen.add(key) : cmpOpen.delete(key); };
+      draw();
     }
 
     // ---- Звіт про прогалини ----
@@ -3418,7 +3714,7 @@
 <div class="tools"><h3>${c.general ? "Дані каталогу" : rec ? "Дані посібника" : "Рідини та інтервали"} <span>· ${(rec || c.items).length}</span></h3>${rec ? '<button class="btn" id="language">Мова джерела</button><input type="search" class="field filter" placeholder="Фільтр за двигуном, допуском…" aria-label="Фільтр записів">' : '<div class="chipset">' + ["Усі", ...tabs].map((x) => '<button aria-pressed="' + (x === category) + '" class="' + (x === category ? "active" : "") + '">' + x + "</button>").join("") + "</div>"}</div>
 ${warning ? '<div class="notice">' + esc(warning) + "</div>" : ""}
 <section id="data">${rec ? table(c, all) : grid(c, all)}</section>
-${c.kind === "oem" ? "" : oemPanel(c)}
+${c.kind === "oem" ? "" : oemPanel(c) + cmpPanel(c)}
 <p class="note">Керуйтеся першою з указаних меж часу або пробігу. Повна місткість системи може перевищувати об’єм сервісної заміни. Перед заправкою звірте дані з актуальною документацією за VIN.</p>
 ${
   options.length
@@ -3431,6 +3727,7 @@ ${c.b !== "Tesla" && (!c.kind || c.box) ? '<p class="note">Приклади з �
 <div class="foot"><button id="source">${icon("book")}Джерела та примітки</button><span>${counts}</span></div><div class="print">${src}</div>`;
       showUnit(all ? "" : unit);
       document.querySelectorAll("#oem [data-unit]").forEach((b) => (b.onclick = () => showUnit(b.dataset.unit)));
+      cmpMount(c);
       $("#change").onclick = () => picker();
       if ($("#related"))
         $("#related").onclick = () => {
