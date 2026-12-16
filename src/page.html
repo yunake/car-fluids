@@ -1116,14 +1116,11 @@
     // Моделі, для яких у базі є ознака повного приводу.
     const awdRe = /полн\S* привод|полнопривод|повн\S* привод|все колеса|4WD|AWD|4x4|4х4|раздат|роздав|quattro|4matic|xdrive|4motion/i;
     const driveRe = /дифф?еренц|диференц|раздат|роздав|редуктор|(?:передн|задн)\S* мост/i;
-    const awdCache = new Map();
+    const sameYears = (c, x) => !c.ys.length || !x.ys.length || c.ys.some((y) => x.ys.includes(y));
     function isAwd(c) {
-      const key = c.b + "|" + c.m;
-      if (!awdCache.has(key))
-        awdCache.set(key,
-          (specIndex.get(key) || []).some((r) => r[5] === "transfer" || awdRe.test(r[4])) ||
-          (siblings.get(key) || []).some((x) => awdRe.test(x.v) || (x.records || []).some((r) => awdRe.test(r[1])) || (x.items || []).some((r) => awdRe.test(r[1]))));
-      return awdCache.get(key);
+      if ((c.kind === "ac" || c.kind === "hella") || /передн\S* привод|FWD|2WD/i.test(c.v)) return false;
+      const own = (x) => awdRe.test(x.v) || (x.records || []).some((r) => awdRe.test(r[1])) || (x.items || []).some((r) => awdRe.test(r[1]));
+      return own(c) || specsFor(c).some((r) => awdRe.test(r[4])) || (siblings.get(c.b + "|" + c.m) || []).some((x) => x.records && !x.general && sameYears(c, x) && own(x));
     }
     const hasDrive = (c) =>
       (c.records || []).some((r) => /^gearbox_oil_(spec|volume)$/.test(r[0]) && driveRe.test(r[1])) ||
@@ -1135,7 +1132,8 @@
       const order = Object.keys(chipNames);
       const have = new Set(rows.flatMap(([, u]) => u));
       const cardDrive = (re) => (c.records || []).some((r) => r[0] === "gearbox_oil_spec" && re.test(r[1])) || (c.items || []).some((r) => re.test(r[1]));
-      const lost = isAwd(c)
+      // Попереджаємо, лише коли для приводу немає жодних даних: окремого вузла в моделі може й не бути.
+      const lost = !hasDrive(c) && isAwd(c)
         ? [["transfer", /раздат|роздав/i], ["front", /перед/i], ["rear", /задн/i]].filter(([u, re]) => !have.has(u) && !cardDrive(re)).map(([u]) => u)
         : [];
       const doc = docLinks[c.id] || (siblings.get(c.b + "|" + c.m) || []).filter((x) => x.ys.some((y) => c.ys.includes(y))).map((x) => docLinks[x.id]).find(Boolean);
