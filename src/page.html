@@ -1064,6 +1064,8 @@
     function linkify(html) {
       return String(html).replace(urlRe, (u) => link(u, u.replace(/[.,;)]+$/, "")) + u.slice(u.replace(/[.,;)]+$/, "").length));
     }
+    // Довгі адреси в примітках допусків ховаємо за словом «документ».
+    const noteHtml = (s) => esc(s).replace(urlRe, (u) => link(u, "документ"));
     function rowLink(kind, source, k) {
       if (pdfSrc[kind])
         return [pdfSrc[kind][0] + "#page=" + source, pdfSrc[kind][1] + " · PDF с. " + source];
@@ -1173,9 +1175,9 @@
           const [u, ...lab] = (oemSources[si] || "").split(" · ");
           return '<div class="row" data-u="' + us.join(" ") + '">' + cells([
             "<b>" + esc(unitLabel(s, us)) + "</b><small>" + esc(from === to ? from : from + "–" + to) + " · " + esc(v === "all" ? "усі модифікації" : v) + "</small>",
-            "<b>" + esc([vis, std].filter(Boolean).join(" · ") || "—") + "</b>" + (cap ? "<small>Об’єм: " + esc(cap) + "</small>" : "") + (intv ? "<small>Інтервал: " + esc(intv) + "</small>" : "") + (note ? "<small>" + esc(note) + "</small>" : ""),
+            "<b>" + esc([vis, std].filter(Boolean).join(" · ") || "—") + "</b>" + (cap ? "<small>Об’єм: " + esc(cap) + "</small>" : "") + (intv ? "<small>Інтервал: " + esc(intv) + "</small>" : "") + (note ? "<small>" + noteHtml(note) + "</small>" : ""),
             esc(alt || "—") + (prod ? "<small>Оригінал: " + esc(prod) + "</small>" : ""),
-            link(u, lab.join(" · ") || u) + "<small>" + (tier === "oem" ? "Документ виробника авто" : "Підбір виробника мастил") + "</small>",
+            link(u, lab.join(" · ") || u) + "<small>" + (tier !== "oem" ? "Підбір виробника мастил" : /технічним двійником/.test(note) ? "Документ виробника на технічний двійник" : "Документ виробника авто") + "</small>",
           ], h) + "</div>";
         }).join("") + "</article></section>"
       );
